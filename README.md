@@ -78,6 +78,7 @@ Some roles and the QQ connector mention optional DSH skills that are not include
 - [Polaris-DSH](Polaris-DSH/README.md), [PPIS](ppis/README.md), [SITREP](Polaris-DSH/SITREP/EVENTS.md), [QQ connector](connectors/qq/README.md)
 - [Service registry and settings](docs/architecture/services.md), [Role maintenance](docs/guides/MAINTENANCE.md)
 - [Strata model server setup](docs/guides/STRATA.md): the launch profile Polaris runs with, and measured speeds
+- [XP skill](skills/xp/xp.md): lets agents in Codex, Claude Code, Antigravity and DSH hand work to each other and return results to the right session. Copy the `skills/xp` folder into each harness's skills folder as `crossplatform`, or use the shared pointer in [install-xp-pointer.md](skills/xp/install-xp-pointer.md)
 
 ## Licence
 
