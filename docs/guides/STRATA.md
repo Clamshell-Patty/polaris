@@ -63,7 +63,7 @@ This profile is tuned for a card with 32 GB of VRAM and 64 GB of RAM or more: a 
 
 ## Measured speed
 
-Measured in November 2026 on the 32 GB card this profile is tuned for, with Strata v0.2.15-nvfp4.7 (engine 0.1.61) and a 262,144-token context. "Agent session" means the same two-turn DSH task (build a small website and a Snake game) from a fresh process each time. These are small samples on one machine; treat them as a guide, not a benchmark.
+Measured in November 2026 on a GeForce RTX 5090 (32 GB), the card this profile is tuned for, with Strata v0.2.15-nvfp4.7 (engine 0.1.61) and a 262,144-token context. "Agent session" means the same two-turn DSH task (build a small website and a Snake game) from a fresh process each time. These are small samples on one machine; treat them as a guide, not a benchmark.
 
 **Draft method: MTP vs DFlash2.** Strata can draft tokens with its MTP head (`--mtp`) or with DFlash2. MTP is what this profile uses.
 
@@ -73,7 +73,8 @@ Measured in November 2026 on the 32 GB card this profile is tuned for, with Stra
 | Low RAM, sessions with a malformed tool call | 1 of 5 | 0 of 5 |
 | Full RAM, 3 agent sessions each, mean decode | 186.4 tokens/s | 170.1 tokens/s |
 | Full RAM, 3 sessions each, GPU busy while decoding | 36.4% | 39.6% |
-| Full RAM, 1 session each | 74.1 s, 174.6 tokens/s | 80.0 s, 167.5 tokens/s |
+| Full RAM, 3 sessions each, mean board power | 243 W | 262 W |
+| Full RAM, 1 session each | 74.1 s, 174.6 tokens/s, 228 W | 80.0 s, 167.5 tokens/s, 260 W |
 
 An earlier nine-prompt panel (Low RAM, previous engine) found MTP faster on Chinese, Japanese and Korean text and DFlash2 (confidence 0.70, window 6) faster on mixed generation. If your conversations are mostly CJK, MTP is the better default.
 
