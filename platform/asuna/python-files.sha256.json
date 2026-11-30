@@ -1,0 +1,600 @@
+{
+  "name": "@asuna/cognition-core",
+  "version": "1.0.0",
+  "license": "GPL-3.0-only",
+  "pythonFileHashes": [
+    {
+      "file": "python\\asuna\\__init__.py",
+      "sha256": "1b7568162b43158cc3db9ea5d38f63b7abf44b691f95ee3199a2ca3aab554ccd"
+    },
+    {
+      "file": "python\\asuna\\action_tiers.py",
+      "sha256": "aa54c6632618c44443cab1c889fdaaea147759def631c97a8e95cb6239b711d6"
+    },
+    {
+      "file": "python\\asuna\\affect.py",
+      "sha256": "9d8d72bae93996b3c7f4fc5d195e175d2b2ea437a4fcd31cacee8d586670f630"
+    },
+    {
+      "file": "python\\asuna\\animated.py",
+      "sha256": "826ec65bdfdede5ced585c5fdf83ca5bbcfdb8cb08280f116c11f8e66930e42b"
+    },
+    {
+      "file": "python\\asuna\\answers.py",
+      "sha256": "dc7416afc1dd61c1a3a32cbb176c2a78314c7daeed92f03a259a0ef2516716ac"
+    },
+    {
+      "file": "python\\asuna\\application.py",
+      "sha256": "a25f2b5e2059f8b06e640850508a0309166dc3cb2c0ec1aa5edabf7cb81ce230"
+    },
+    {
+      "file": "python\\asuna\\attend.py",
+      "sha256": "e5f5c1844dd0ffb9306cf002147898437e9dbc74c8659789a4c48ab220896bed"
+    },
+    {
+      "file": "python\\asuna\\audit.py",
+      "sha256": "4ac3502cfa5ec350a3370d51e44cdecddef5c3d019c68dd9a5a160ea9bf84d57"
+    },
+    {
+      "file": "python\\asuna\\blobs.py",
+      "sha256": "24f0dc8fc32a1c1f2ff181b55e48ae7175060bf458a9a8c1172067ea3dec4caf"
+    },
+    {
+      "file": "python\\asuna\\block_guide.py",
+      "sha256": "d5b42f11cf1fc9ce1501ce14a51aad9a9836928275895d07d7c638af73ee052a"
+    },
+    {
+      "file": "python\\asuna\\capabilities.py",
+      "sha256": "fcdaa6d053c7b5df8da3ddd8c83568ead9f6530f958d97016b8d515851a35d01"
+    },
+    {
+      "file": "python\\asuna\\carried.py",
+      "sha256": "0ac745f09ffe8e679912462a2a384657ef0577d307930fa3990a2844c8840041"
+    },
+    {
+      "file": "python\\asuna\\caught_up.py",
+      "sha256": "a8a1fbfe6c190d1554bec284d76a8dc73e3049588ba1cd156a8ca1a164dbbe7e"
+    },
+    {
+      "file": "python\\asuna\\channel_admission.py",
+      "sha256": "c9fd394c026dca2447e4c799d2a446125639ac6c9313e2f87125a75743548152"
+    },
+    {
+      "file": "python\\asuna\\channel_kinds.py",
+      "sha256": "675593e12f95a208133c2095174f93ab64400685b90d5651bd22f5412c043288"
+    },
+    {
+      "file": "python\\asuna\\channels.py",
+      "sha256": "0c9bb91742afbfe88352f84d04e54b0f0d1b14e9362972487ffd5568c1230cc9"
+    },
+    {
+      "file": "python\\asuna\\chat.py",
+      "sha256": "33b4a81efab597cef710c180f1701f15deb0e797c0b7d126e4f067f5e9b5eb05"
+    },
+    {
+      "file": "python\\asuna\\clock.py",
+      "sha256": "119207238164b9f845de9808eae6311ff957e86b25c67aacb93fe1089bee2f37"
+    },
+    {
+      "file": "python\\asuna\\condense.py",
+      "sha256": "8dbcdd39de7267367e06252eb86748b353f085e299654f54c996cc181712ef7f"
+    },
+    {
+      "file": "python\\asuna\\config.py",
+      "sha256": "fd794496f6a8eab5733accb55f0bafde4128fb16e84aaf3a63e29dfe74e21ce5"
+    },
+    {
+      "file": "python\\asuna\\context.py",
+      "sha256": "afa0a1a2900b132cb9b31f7690b5095eefae99d94e5511fcfebbd328b64e471a"
+    },
+    {
+      "file": "python\\asuna\\context_budget.py",
+      "sha256": "48d6bc2af24713ed3806aa1c2277a560968f71e9b5c1fd18c1cf5fc7e0523e80"
+    },
+    {
+      "file": "python\\asuna\\coordinator.py",
+      "sha256": "dac675d322b43cb8ebbc72399e8c90d62f3839a780cdc748a7b19cd8f187a5e7"
+    },
+    {
+      "file": "python\\asuna\\credentials.py",
+      "sha256": "41e2da790cda2b059f86cccbb2e840382b73bb16d6c3ea4e0e6a730669f4db3c"
+    },
+    {
+      "file": "python\\asuna\\crossing.py",
+      "sha256": "031167f62983836eb8c9e55076e2a4cbe841ed1fa5713f748c8c2078a83bcd60"
+    },
+    {
+      "file": "python\\asuna\\dbread.py",
+      "sha256": "eca4962f11005f7a155e26db52bea5ff7445bd78a501b8332f73bd0ca7f8a4d0"
+    },
+    {
+      "file": "python\\asuna\\developer_inbox.py",
+      "sha256": "abbfd3513d8b9af4d47a2e2435eaf389087fe8042c7b8b7f8e12968c1b9d7eb7"
+    },
+    {
+      "file": "python\\asuna\\development.py",
+      "sha256": "0484e06ac93a8bdff1a2cae496c970cb600e044799834c61c60fdeb7871ff3e2"
+    },
+    {
+      "file": "python\\asuna\\dialogue_summary.py",
+      "sha256": "4d92fc99e3192b5ce217c041aac63c69ea12d6c96d4abc24b396a5c1e1c1a43f"
+    },
+    {
+      "file": "python\\asuna\\dice.py",
+      "sha256": "ab16d955a6f061a66fcfacbb9cd568e1c904474c6f67dee766cb656aa3aa99e7"
+    },
+    {
+      "file": "python\\asuna\\discussion_digest.py",
+      "sha256": "046c92d1f7b51c559742c2a377e8ba180b0962211f87151e7060c10f41bc0a76"
+    },
+    {
+      "file": "python\\asuna\\documents.py",
+      "sha256": "8a85ecb1ba35aa49e3135124221211ac0d0ed14a6ddf9741ce6aa0cd1bd32970"
+    },
+    {
+      "file": "python\\asuna\\errands.py",
+      "sha256": "cd871dc41c49c9034f497e03cafd63029d14e55f7cc4047900d959c9ff94cff1"
+    },
+    {
+      "file": "python\\asuna\\evidence.py",
+      "sha256": "b00c28c503a73693c33cb45454d2edbf93a7de68c7f297f8791fe9cb5d033942"
+    },
+    {
+      "file": "python\\asuna\\familiarity.py",
+      "sha256": "49ab5cd275dd6e14a15487b1f6052d50a7e2191b98d3fdb2123ef9027fa0e1e1"
+    },
+    {
+      "file": "python\\asuna\\faults.py",
+      "sha256": "8d301ef1cf15805d249fc07b0afd09bdfac928f66078d77b91c9eb75b7e8d0ef"
+    },
+    {
+      "file": "python\\asuna\\focus.py",
+      "sha256": "49b157047fb1ac6bdf499ca42a4802e2b1d06ebb898512ce8f90ffbb27e7fd70"
+    },
+    {
+      "file": "python\\asuna\\forwards.py",
+      "sha256": "4050254095f43443b9364ac8a25767e2640a0da2e559da32a60700ffbe1b833a"
+    },
+    {
+      "file": "python\\asuna\\grants.py",
+      "sha256": "464d00eab5d7b8a29190287e1ede2448077b7eacdcad2da9b232e541426f60fc"
+    },
+    {
+      "file": "python\\asuna\\group_admin.py",
+      "sha256": "0158af4c109308e7df2385c82ab19ae117db819d48825bfecb7243d147400762"
+    },
+    {
+      "file": "python\\asuna\\group_members.py",
+      "sha256": "ccab23f47a506fdfce5b4969c76e84e2d6dede03d5292900bace5ba6abd00cf7"
+    },
+    {
+      "file": "python\\asuna\\handover.py",
+      "sha256": "871bb22d67179de3fde2fa77286cb6ab526df9ebf339f09c205905a52bccbb9b"
+    },
+    {
+      "file": "python\\asuna\\history_query.py",
+      "sha256": "def2512ce9ceec543375ece36d02b5ed07ce886f4815b4d2b27a3734cb7b25b4"
+    },
+    {
+      "file": "python\\asuna\\host.py",
+      "sha256": "6d5834b611c736538cbb95e5ae914a2b96df3e6950b734f0cffdc3dd5ae8ad8f"
+    },
+    {
+      "file": "python\\asuna\\host_lease.py",
+      "sha256": "f15f88a0177656f621f4a7bddb4b75477f6ff9ea81e016c4500606a57bd9f362"
+    },
+    {
+      "file": "python\\asuna\\host_stops.py",
+      "sha256": "abb95a02706c42f50a4dba5c24260c9594f3a83ed84961c44dfe49c54c8d9027"
+    },
+    {
+      "file": "python\\asuna\\image_generation.py",
+      "sha256": "6abe2e6dc1b0140adfa45376ebd551e0279ba69c1e5a1a1e1d91142f8065de70"
+    },
+    {
+      "file": "python\\asuna\\ingress.py",
+      "sha256": "260a2ae0574c531b243a444ac0effbbce9906348b8207d3001d48a5f5ea012c0"
+    },
+    {
+      "file": "python\\asuna\\integration.py",
+      "sha256": "456ccb79efb56ff0493619ba8991240d01b970d0dbb32474b3522a6af964676d"
+    },
+    {
+      "file": "python\\asuna\\integration_fetch.py",
+      "sha256": "f8f7baddbd24a41d1b7f54db621d3195cc4cff206b14c925e89b70fab41ed1f7"
+    },
+    {
+      "file": "python\\asuna\\integration_image.py",
+      "sha256": "91c4b314a1fb8f4a737e98e253ba94eeab71bcf0476f68b4fb8e1571d3bbfe18"
+    },
+    {
+      "file": "python\\asuna\\integration_import.py",
+      "sha256": "524a4098951990f735dc0f2498a316d4404367ec470105675755f2200f09c85f"
+    },
+    {
+      "file": "python\\asuna\\key_words.py",
+      "sha256": "073073bdbfa640a5ec136b327770612ca6c5bfdd86ddbcf9076aae8b9ab19dfa"
+    },
+    {
+      "file": "python\\asuna\\lane_faults.py",
+      "sha256": "2cfa97e1a8c465a4c04da77a6ac82b84a1b60069551546ff8ae5015e5600bcd3"
+    },
+    {
+      "file": "python\\asuna\\lanes.py",
+      "sha256": "0a7e90b16369c5a4411f1d17f778015e10a3907890969ff25bb1e9b61385730d"
+    },
+    {
+      "file": "python\\asuna\\lines.py",
+      "sha256": "3ba7d58dc16445d505d3cf3bc8f72462458e45304f8cd8bb0296dd01c3f795d0"
+    },
+    {
+      "file": "python\\asuna\\local_roots.py",
+      "sha256": "890b17ec6273fbb6c570b0e9fa50e27ea6fa60ca7296a5ffea0ae1b8e423f843"
+    },
+    {
+      "file": "python\\asuna\\local_time.py",
+      "sha256": "511c2c6a3be4941a85099b9782e7ab8ec7cc7ccc63bbed83fbdba582267cac16"
+    },
+    {
+      "file": "python\\asuna\\machine_words.py",
+      "sha256": "7954a9302c98cda0429da91541bfd3646be7f533c142977dead2b5888e4556dd"
+    },
+    {
+      "file": "python\\asuna\\media_children.py",
+      "sha256": "8d86d0222ac630ac56ee00bd71b99386744e6b6f6c3b8a7faa11f0264c9cb3c5"
+    },
+    {
+      "file": "python\\asuna\\media_keys.py",
+      "sha256": "bd5ebcbd476d2a0dd54576bcca5d6eac41af1f7e94c66842fd19b6d6fd62448b"
+    },
+    {
+      "file": "python\\asuna\\media_life.py",
+      "sha256": "b23b57bd7475f30129dcaf5125cecaacad93e5bcf2f3dce8a7ade07b39976ed5"
+    },
+    {
+      "file": "python\\asuna\\media_worker.py",
+      "sha256": "bea2df640591cc751ffcac19bd47f20e3aa3745e0eb6b00023b7a2baa7dbbfd5"
+    },
+    {
+      "file": "python\\asuna\\memory.py",
+      "sha256": "99ed8ce01bedd351fb127127febd1dac25edc1b48df295a0181f5e8d4db1f87d"
+    },
+    {
+      "file": "python\\asuna\\memory_indexer.py",
+      "sha256": "0ab3df0de6c5dd2dde3feb350daac549cf3299c7b8169896fe0a25c2606b23d7"
+    },
+    {
+      "file": "python\\asuna\\memory_pilot.py",
+      "sha256": "a656913be02c017c62fa7da94eeb45b63a0224606b53d230492fdbbfcb7f4a94"
+    },
+    {
+      "file": "python\\asuna\\memory_tiers.py",
+      "sha256": "e6ad4f635bec34fb320eda81568b66480262f12b7fd7b508ef79a9e1355c45c1"
+    },
+    {
+      "file": "python\\asuna\\native_api.py",
+      "sha256": "1236eb2cef38b0aa052e6330f5deb2fc534fe35c2c8f57cc5975d18313b58e59"
+    },
+    {
+      "file": "python\\asuna\\native_cognition.py",
+      "sha256": "0bc57067abfd6ec57c361410b69ad601681e3ea4a37118ed0aac3057246e2cd5"
+    },
+    {
+      "file": "python\\asuna\\native_settings.py",
+      "sha256": "fc884825196542d8fbe0d30d4d80aa720b41d9ffda6e340a38e5922e2c9c2524"
+    },
+    {
+      "file": "python\\asuna\\native_worker.py",
+      "sha256": "c0d503b4b2e1a936ca64c71415739d1d8d4569f62cc0cee57353554ca0be4558"
+    },
+    {
+      "file": "python\\asuna\\night.py",
+      "sha256": "b1684375cd6825860fbfaf3c33668c7c300f3b6c3b462cbdda58301ab4167d44"
+    },
+    {
+      "file": "python\\asuna\\notes.py",
+      "sha256": "2aed98081ddc0ee5a29c07fdf45a60cca19646bf72d03458e6b90e1a7b54a174"
+    },
+    {
+      "file": "python\\asuna\\notices.py",
+      "sha256": "2f576607f7b309329f7d00c25bccaefe7d85c3e0428d9c7ba02a794241017b5d"
+    },
+    {
+      "file": "python\\asuna\\outbound_files.py",
+      "sha256": "6bb818fd6a97c6289e1544fa4a7f4ea79d868df45d2b12977580728c36b1aea3"
+    },
+    {
+      "file": "python\\asuna\\outbound_media.py",
+      "sha256": "002f1916afe636aaf1c4509d7f6884d426b7cf9f0b0cce87be3da216c68fb217"
+    },
+    {
+      "file": "python\\asuna\\own_mute.py",
+      "sha256": "effe84a6faf9f79c157d6cbb9629e28f31d7f897ce2730b96aec11ec3a9248db"
+    },
+    {
+      "file": "python\\asuna\\param_names.py",
+      "sha256": "a97b40968a396b9b3758a52171253b72e67d0a66e9d29ed23f469be033dfec0e"
+    },
+    {
+      "file": "python\\asuna\\peer_context.py",
+      "sha256": "6cffda8decc95c938599039680923178551842c3b2d554f94b3e71862b1b0db1"
+    },
+    {
+      "file": "python\\asuna\\people.py",
+      "sha256": "4b57614e107c1401d13ebbaf021d92ca6ea7d0bc5d690d1dacdb0928aa508266"
+    },
+    {
+      "file": "python\\asuna\\persona_data.py",
+      "sha256": "0903bb3c30a0d54093af25997c35edb677e4fc2a938a159c1e1c9c2af7bfab95"
+    },
+    {
+      "file": "python\\asuna\\persona_jobs.py",
+      "sha256": "6c087b971d4f35860b1f242114e786ad922a8aec7418b98732c1c63166936ad0"
+    },
+    {
+      "file": "python\\asuna\\persona_model.py",
+      "sha256": "7b01f1140bbeb7001e518e4f95c1a2a40eb245b35aca71871cda0cf32622cbe4"
+    },
+    {
+      "file": "python\\asuna\\places.py",
+      "sha256": "9c263ca0697034c25d1bfa7514336a45866226e7ccf5e0eb3ed8cf74521ac9fa"
+    },
+    {
+      "file": "python\\asuna\\policy.py",
+      "sha256": "dccee40e08e4d73be0fcd1062aedec3be93e7a4226fd120c26b0bb3d121a32f4"
+    },
+    {
+      "file": "python\\asuna\\privacy.py",
+      "sha256": "6ae2c77dfc99c36053d97d4b24bdd1086349bda4e8999bd09462157881a8ffde"
+    },
+    {
+      "file": "python\\asuna\\private_words.py",
+      "sha256": "9e3bbb4a826f0857c55a76e5f8150d3421f574b0e08e609b1e696684e009a180"
+    },
+    {
+      "file": "python\\asuna\\proactive.py",
+      "sha256": "460a3f2bca2acfffa754b889a67c3013588ee77acef1816325e82cad84cb1901"
+    },
+    {
+      "file": "python\\asuna\\publish.py",
+      "sha256": "9276782dbe15f831d28d1abb6971dd9ef3ec934d97c59547840f06ba7f0efe54"
+    },
+    {
+      "file": "python\\asuna\\questions.py",
+      "sha256": "8d7258827f84e77fc0b04c5efd294b9549a6f760eb663f9066b6e514eb046b79"
+    },
+    {
+      "file": "python\\asuna\\queue.py",
+      "sha256": "a8a577fe46a6022b3ba6bbe84b6de9ad2f834df74e62dcb1b7c6bb457c30cc35"
+    },
+    {
+      "file": "python\\asuna\\reasons.py",
+      "sha256": "bc8fb1546cba29fe72179b722ff0877d58d7291570c616a350d5dec291ede7a8"
+    },
+    {
+      "file": "python\\asuna\\received_files.py",
+      "sha256": "e20858481775cd3beffb84b9ad3021f39d20bdc61020e6adbfce11d326e59b87"
+    },
+    {
+      "file": "python\\asuna\\records\\__init__.py",
+      "sha256": "d692f81e3f3f8f1bd2d02cf9db6439c829d2f84e691da35488074275fdad1cd8"
+    },
+    {
+      "file": "python\\asuna\\records\\artifacts.py",
+      "sha256": "f623bff0040c78f58540e0735cb25fb92f7e6ae6c41d32bab6e26c58f1a70293"
+    },
+    {
+      "file": "python\\asuna\\records\\episodes.py",
+      "sha256": "425e847900ec156e08e5dedcc2727781ab70ef6c9f49bf1df27c63942f93d639"
+    },
+    {
+      "file": "python\\asuna\\records\\heads.py",
+      "sha256": "6ddc78d5ca5834b6c1115be563a42dc51c8fa2f6851aa2991ff8051fba196a44"
+    },
+    {
+      "file": "python\\asuna\\records\\ideas.py",
+      "sha256": "346020ace0343bc981eb1b124615a78348ad34cc9985b1acd8d58c0c38939c9c"
+    },
+    {
+      "file": "python\\asuna\\records\\memories.py",
+      "sha256": "8700b15ee516496d431d6181778b89a3278e515ebdc4e4d878befc57532f8536"
+    },
+    {
+      "file": "python\\asuna\\records\\messages.py",
+      "sha256": "87e3ea1c46be1d17d829b35c170509fbe7efe77975af5529564904df16063a90"
+    },
+    {
+      "file": "python\\asuna\\records\\people.py",
+      "sha256": "b4f9dbf38208c5a4dc60b7d5845b8475c8e9ace85b5bfe56e67bea193f1cf8f3"
+    },
+    {
+      "file": "python\\asuna\\records\\plans.py",
+      "sha256": "b8c5b8aa948dff43edbc215119a0642257c0d7e602385151d6b032625124c2d8"
+    },
+    {
+      "file": "python\\asuna\\records\\receipts.py",
+      "sha256": "1a8bf01d83af9bac05dfe979841c0517460b9cddf9e8f2454222cf7343db79f6"
+    },
+    {
+      "file": "python\\asuna\\records\\scenes.py",
+      "sha256": "28a666abfbc395ad34af319ad954e7ef68cf7efd1c213c1f03fe21ca20d79b0c"
+    },
+    {
+      "file": "python\\asuna\\records\\sessions.py",
+      "sha256": "1ed077ee51b4678784928d5c175d4a1f34fe672d19db741b6d43fd100de140e7"
+    },
+    {
+      "file": "python\\asuna\\records\\tasks.py",
+      "sha256": "fdd6e3237c0c10281e0b69ee054b42e92a88465641d617ec4450b2d8acbacc24"
+    },
+    {
+      "file": "python\\asuna\\records\\view.py",
+      "sha256": "76f066be229c162b7e1a1f1403e6124040ace7c31a33c1a556e1902c92d46caf"
+    },
+    {
+      "file": "python\\asuna\\reflection_map.py",
+      "sha256": "9f01b7cd95753f8f7b1fb1bdf24586fd5f44425429c355ca4139e347b2ebc7bd"
+    },
+    {
+      "file": "python\\asuna\\render.py",
+      "sha256": "832c526191990188ff42bc31606159e80305e7bb5f2824c9f738db5e684d7ac1"
+    },
+    {
+      "file": "python\\asuna\\repo_files.py",
+      "sha256": "4e90a92bdb686b1762fe2b03bf3f0b0e932f87ceac64bcdff83850114c8e6ff6"
+    },
+    {
+      "file": "python\\asuna\\restarts.py",
+      "sha256": "6e7e1e052a1b5893ae25bc77f82a6e14fca2c3850f830b184c71e78c63be7731"
+    },
+    {
+      "file": "python\\asuna\\retrieval.py",
+      "sha256": "a1a4a4c6545a9ba53f692833cde4e6888c522633c6cd743a71b232526f874e67"
+    },
+    {
+      "file": "python\\asuna\\rhythm.py",
+      "sha256": "8b522418d332efeb080dbfb5f0d8fdcc5637e49a337c44fe2e26339a27a4c85d"
+    },
+    {
+      "file": "python\\asuna\\role_tools.py",
+      "sha256": "c191e7fce9ba87e56496ada03f84e62442fbf3373f07a7f214bceeb7538dbd62"
+    },
+    {
+      "file": "python\\asuna\\router.py",
+      "sha256": "2052955d0aa3e8fa3c1f51290f2f2ab33fbbf23e51f740c46b8a4e11caff60f9"
+    },
+    {
+      "file": "python\\asuna\\sandbox.py",
+      "sha256": "e07b24be4c5d13e5462f551a185a990168fcdb7be02eba397cffb514bdbe70a2"
+    },
+    {
+      "file": "python\\asuna\\sandbox_backend.py",
+      "sha256": "cfb08d70702b244d0345bcd2307d4dcad1339e469527666d0597d9f5c1b61797"
+    },
+    {
+      "file": "python\\asuna\\sandbox_site\\git_askpass.py",
+      "sha256": "5bd18ce62d702b4163d00e61ce77b155c5d479721e8f60cec44bb640917563b3"
+    },
+    {
+      "file": "python\\asuna\\sandbox_site\\sitecustomize.py",
+      "sha256": "3f0416ba0a437666fcb80d424e10168b02ad8720b94b7e95bddfac53694ce032"
+    },
+    {
+      "file": "python\\asuna\\scene_links.py",
+      "sha256": "76a82ed005b7956a25c40d37baecf97a0dc55f50b57e96bd515c61df46fd4ebd"
+    },
+    {
+      "file": "python\\asuna\\schedule.py",
+      "sha256": "505c3d8f4c196744408692326a80318802aa9dc736cad2f5997a1c8fe7a5b8dc"
+    },
+    {
+      "file": "python\\asuna\\schedule_rules.py",
+      "sha256": "8a48cdf29ba0bcfbb8c1959076b4dd725a1e99e6924b91068aa00269564215c0"
+    },
+    {
+      "file": "python\\asuna\\self_review.py",
+      "sha256": "dffdd6c2b88d0cf5c0216de64828ab0e432740c8b404e32094a9f1618fca2b66"
+    },
+    {
+      "file": "python\\asuna\\self_state.py",
+      "sha256": "8862c01e33adf821832ba19fa5d0192a5ee71ace56698f5b434885c8eb55ebd9"
+    },
+    {
+      "file": "python\\asuna\\skills.py",
+      "sha256": "a5f549721d084d987345cfde300ec04b1a13aa5b32e60e5482a529df16e40bf9"
+    },
+    {
+      "file": "python\\asuna\\state.py",
+      "sha256": "b75782bc34123366788e7604e3476d042a8bc37a902e152a7108118d40b0d59e"
+    },
+    {
+      "file": "python\\asuna\\stickers.py",
+      "sha256": "b6f3af6aa304ec682267f9c83615b6e65bf6ff7c474e8da13146f7f416c6a304"
+    },
+    {
+      "file": "python\\asuna\\store\\__init__.py",
+      "sha256": "f17bacf678ae486d75f687b435d01bf4d69e1de2d25a75d62cfb8b4f04195d6c"
+    },
+    {
+      "file": "python\\asuna\\store\\adapters.py",
+      "sha256": "366766f75d015ababfd9e2056ea9198f6dd64be1ca7ae369bea13d0125b8888a"
+    },
+    {
+      "file": "python\\asuna\\store\\catalog.py",
+      "sha256": "5ad04b99facd594d67fccee6b56d0ba2888d54301588202f784199b088dc73b9"
+    },
+    {
+      "file": "python\\asuna\\store\\errors.py",
+      "sha256": "f60b4f083e84a39aaea2dbf987daa758282971ec84550be1bb9f27ee2bdb36e9"
+    },
+    {
+      "file": "python\\asuna\\store\\memory.py",
+      "sha256": "c9ed6bf645d85f8db444c209cc574a24ab8f286ee8afb976d200619a2194c618"
+    },
+    {
+      "file": "python\\asuna\\store\\mongodb.py",
+      "sha256": "7a3ad595c09d21096bff3c1e90902e385093c9cbc7652bbf9f2d64189a935e8f"
+    },
+    {
+      "file": "python\\asuna\\store\\words.py",
+      "sha256": "fa92295d7f0a19d0f8383b4b04d05a90d1a49f698ebc8b2c0c63ed6a2388fb39"
+    },
+    {
+      "file": "python\\asuna\\summary_attribution.py",
+      "sha256": "6a4d7b59a0459d3a6d32fe5ebf3357a564c90a51085126ac5e85e300e3f69532"
+    },
+    {
+      "file": "python\\asuna\\summary_trigger.py",
+      "sha256": "8dfa9f570e44631d2b59dbb52c7fb3c759e6066932691b850a92091fc8a99610"
+    },
+    {
+      "file": "python\\asuna\\svg_render.py",
+      "sha256": "86183800a8f3846ae681dc1cb5ca49fab4c4f104d99dff6a3f57419d632152af"
+    },
+    {
+      "file": "python\\asuna\\switches.py",
+      "sha256": "de5d7aa456218a6eb9ed3bd76c332e49849399de7573fdfdb6b588d10cdd803e"
+    },
+    {
+      "file": "python\\asuna\\tasks.py",
+      "sha256": "70732b1d4da0cdfd4ad1afc01addeb5bde6e04d7e7ae1b1111111e993fb1e6c1"
+    },
+    {
+      "file": "python\\asuna\\testing.py",
+      "sha256": "2ca36567cd3086f93fadc4b448ddf5296811812f70119b50c2498a1cda8fb922"
+    },
+    {
+      "file": "python\\asuna\\tool_args.py",
+      "sha256": "7838300acc13b51a9d5a4b49eecaa581d77b24ad54069c939534b06147716193"
+    },
+    {
+      "file": "python\\asuna\\tools_week.py",
+      "sha256": "20d63f99021355406f1af86f9581e78881c29f31e12deca86a110d68ffe5f6b9"
+    },
+    {
+      "file": "python\\asuna\\understanding.py",
+      "sha256": "6aae13af8aed5ed9bd23d469d2a2cedb7d9dd215f57f9d054f44467f52174b4a"
+    },
+    {
+      "file": "python\\asuna\\visibility.py",
+      "sha256": "a94640bd972a1bbaba627da113c3ff0b2c76d8e3120b5195382ab59080f2604a"
+    },
+    {
+      "file": "python\\asuna\\vision.py",
+      "sha256": "ebd29ba86064c2a180c718ed96a6ece9dce35b4fee9bcf3c7146ccc28c844bce"
+    },
+    {
+      "file": "python\\asuna\\voice.py",
+      "sha256": "a4a11fad862853581005172c6f61e8b601da565b184c3d5db3efe72630eac4a0"
+    },
+    {
+      "file": "python\\asuna\\waiting.py",
+      "sha256": "0b43de7533c5dbbf2ce848f3d8ccd21e5d9ba1d1694cf5897e1ed667625eb474"
+    },
+    {
+      "file": "python\\asuna\\watches.py",
+      "sha256": "8fa746732c9aafd1220fa621dfbb4c8284c8fae13f6a91eac9b7f3dfc1db0fba"
+    }
+  ],
+  "note": "Fingerprint only; not a reproducible patch recipe, no library/runtime/data copied"
+}

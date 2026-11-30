@@ -1,0 +1,5 @@
+platform/asuna/native-dsh.patch text eol=lf whitespace=-blank-at-eol
+platform/asuna/requirements.lock.txt text eol=lf
+Polaris-DSH/client.js text eol=lf
+Polaris-DSH/SITREP/*.js text eol=lf
+desktop/ui/memory-sea/upstream/** -text

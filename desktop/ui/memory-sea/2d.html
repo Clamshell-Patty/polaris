@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PPIS Visualization — 2d</title><link rel="stylesheet" href="viewer.css"></head>
+<body data-vis="off" data-view="2d">
+<header><nav class="nav"><a data-nav="semantic" href="index.html">Semantic 3D</a><a data-nav="3d" href="3d.html">3D links</a><a data-nav="2d" href="2d.html">2D links</a></nav><select id="corpus" aria-label="Memory dataset"><option value="current">Current PPIS model memory</option><option value="full">Full database</option></select><button id="refresh">Refresh from memory</button><span id="snapStamp"></span><button id="visKill">Stop visualization</button><button id="detailsToggle">Details</button><button id="reveal">Show private text</button></header>
+<div id="app" aria-label="Interactive memory graph"></div>
+<div id="killOverlay"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100"/><line x1="0" y1="100" x2="100" y2="0"/></svg><div class="killWrap"><div class="killTitle">Memory visualization shut off</div><button id="visStart">Start visualization</button></div></div>
+<aside><h2 id="corpusTitle">Current PPIS model memory</h2><p class="hint" id="corpusHint">Maintained PPIS memory across scopes; not the model's active context. Drag to explore; click a node, then Open, or choose a memory below.</p>
+<div class="filters"><input id="filter" aria-label="Filter memory list" placeholder="Filter memories…"><select id="scope" aria-label="Memory scope"><option value="">All scopes</option></select></div>
+<p id="listCount"></p><div id="memories"></div>
+<section id="detail" hidden><h2 id="selection"></h2><p id="meta"></p><pre id="body"></pre><p class="hint">Nearest existing vectors · original 768D cosine, not PPIS retrieval scores</p><div id="neighbors"></div></section></aside>
+<footer><span id="status"></span><span id="hudMirror"></span><span id="counts" hidden></span><span id="description"></span></footer>
+<script src="loader.js"></script></body></html>

@@ -1,0 +1,5 @@
+[
+  {"insert":[{"id":"dsh-onebot","name":"ADAPTER_URL"}]},
+  {"id":"dsh-onebot","config":{"mode":"forward","botQQ":"10001","url":"ws://127.0.0.1:49920/","accessToken":"fixture","dmPolicy":"allowlist","allowFrom":["10002"],"adminUsers":["10002"],"groupPolicy":"disabled","allowAllUsers":false,"requireMention":true}},
+  {"id":"another-plugin","config":{"model":"first"}}
+]

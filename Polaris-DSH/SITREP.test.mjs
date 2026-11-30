@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import vm from 'node:vm';
+import {Session} from '@deepseek-ai/dsh-session';
+import {install,RECORD,Config} from './SITREP.mjs';
+import {report} from './SITREP/report.mjs';
+assert.ok(Config);
+const handlers={},session=Session.create('sitrep-audio-test');let admissions=0,enabled=true,fail=false;
+const voice={settings:{language:'ja',enabled:true,revision:'r'},enqueue:async()=>{admissions++;if(fail)throw Error('fixture');}};
+install({on:(n,f)=>handlers[n]=f,systemPrompt:{context:c=>assert.ok(c.text().includes('ja'))}},{enabled:{get:()=>enabled},mode:{get:()=> 'auto'},maxCharacters:{get:()=>80}},voice);
+const calls=['a','b'].map(id=>({type:'tool-call',id,name:'read_file'}));
+function announce(){handlers['session/event'](session,{type:'assistant/message',seq:1,data:{turn:1,step:1,message:{content:[{type:'reasoning',text:'NEVER SPEAK THIS'},...calls]}}});}
+let ran=0;const controller=new AbortController();const run=id=>handlers['tools/execute']({callId:id,agent:{session},signal:controller.signal},async()=>++ran);
+announce();await Promise.all([run('a'),run('b')]);assert.equal(admissions,1);assert.equal(ran,2);assert.equal(session.snapshotEvents().filter(e=>e.type===RECORD).length,1);assert.equal(session.deriveMessages().length,0);
+fail=true;announce();await run('a');assert.equal(ran,3,'speech failure cannot block tool');
+enabled=false;announce();await run('a');assert.equal(admissions,2);
+enabled=true;fail=false;announce();
+await handlers['tools/execute']({callId:'nested',name:'read',arguments:{file_path:'polaris-wo-001.md'},parent:{callId:'a'},agent:{session},signal:controller.signal},async()=>++ran);
+assert.ok(session.snapshotEvents().filter(e=>e.type===RECORD).at(-1).data.text.includes('polaris w o 001'));
+assert.equal(admissions,3,'nested execution reports its actual tool and target');
+enabled=true;announce();controller.abort();await assert.rejects(run('a'));assert.equal(ran,5);
+for(const language of ['ja','en','zh'])assert.ok(report({content:[],calls},language,80).text);
+assert.equal(report({content:[{type:'text',text:'設定を確認します。' }],calls},'ja',80).status,'public');
+assert.equal(report({content:[{type:'reasoning',text:'private'}],calls},'en',80).status,'template');
+let plugin;const sandbox={console,window:{__ModuleLoader__:{load:p=>plugin=p}},localStorage:{getItem:()=>null},Math};
+vm.runInNewContext(fs.readFileSync(new URL('./client.js',import.meta.url),'utf8'),sandbox);
+const choose=vm.runInNewContext('sitrepChoose',sandbox),pool=[{kind:'attention',id:'a'},{kind:'attention',id:'b'}];let last;for(let i=0;i<20;i++){const picked=choose(pool,'attention');assert.notEqual(picked.id,last);last=picked.id;}assert.equal(choose([],'done'),undefined);
+assert.ok(plugin.inject===undefined);assert.ok(plugin.factory);
+console.log('PASS native batch record isolation, one speech admission, failure/off/cancellation, languages, no reasoning extraction, randomized pools, client syntax.');

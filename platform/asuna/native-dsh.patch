@@ -1,0 +1,46 @@
+--- a/python/asuna/context.py
++++ b/python/asuna/context.py
+@@ -333,7 +333,11 @@
+             return unit.get('formed_at')
+         seq=unit.get('scene_seq')
+         if seq is None:
+-            seq=(unit.get('source_window') or [None])[-1]
++            window=unit.get('source_window')
++            if isinstance(window, dict):
++                seq=window.get('to_seq') or window.get('to')
++            else:
++                seq=(window or [None])[-1]
+         scope=unit.get('scope_key') or ''
+         if seq is not None and scope.startswith('scene:'):
+             row=message_records.at(self.store,scope[len('scene:'):],seq,
+@@ -380,7 +384,9 @@
+         persona_doc=docs.read('persona')[1]
+         body=render_markdown(readable_sections(persona_doc,visibility.OWNER_PRIVATE))
+         content_lines=[line for line in body.splitlines() if line.strip() and not line.startswith('#')]
+-        if len(''.join(content_lines))<80:
++        native_prefix = (self.store.config.get('persona_contribution') or {}).get('native_dsh_prefix')
++        valid_body = bool(native_prefix) if native_prefix is not None else len(''.join(content_lines)) >= 80
++        if not valid_body:
+             raise ValueError('REQUIRED_PERSONA_BODY_MISSING')
+         read=(scene_links.read_scope(self.store.config,scene) if scene_links else
+               {'scene_id':scene['_id'],'scene_ids':[scene['_id']],'linked_scenes':[],
+--- a/python/asuna/render.py
++++ b/python/asuna/render.py
+@@ -132,7 +132,7 @@
+     from .carried import placed, sections, system_text
+     docs = DocumentStore(store, persona)
+     persona_rev, persona_doc = docs.read('persona')
+-    if persona_doc is None:
++    if persona_doc is None and not (store.config.get('persona_contribution') or {}).get('native_dsh'):
+         raise ValueError('REQUIRED_PERSONA_MISSING')
+     voice_rev, voice_doc = docs.read('voice')
+     common = common_text(store.config)
+@@ -247,6 +247,8 @@
+ 
+     What is carried is carried.py's, for the class and place of the conversation the task came from.
+     """
++    if (store.config.get('persona_contribution') or {}).get('native_dsh'):
++        return ''  # DSH composes the independently selected Action persona.
+     name = (store.config.get('chat') or {}).get('display_name') or 'character'
+     persona = persona or (store.config.get('chat') or {}).get('persona')
+     if not persona:

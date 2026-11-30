@@ -1,0 +1,27 @@
+[
+  {
+    "path": "LICENSE",
+    "sha256": "EE98B10F671B9661396196BA6F4F3E728ABA291FE2712233E12A5F33362A4510",
+    "bytes": 1065
+  },
+  {
+    "path": "NOTICE",
+    "sha256": "2C0BF0735C890AB476C0A196D2CD7A8B95C1E60719BF419670AB628788A0B399",
+    "bytes": 2000
+  },
+  {
+    "path": "dist/standalone/knowledge-graph.js",
+    "sha256": "26E3041B4522CD72BCF2D65E10B8594FBA8CA615B8714F16380F8FE9544F1328",
+    "bytes": 60260
+  },
+  {
+    "path": "dist/standalone/force3d-graph.js",
+    "sha256": "728A0E86A7DCD90806DF8125D69D542EC427432DE37A7063B3997ED04D8B483B",
+    "bytes": 1437838
+  },
+  {
+    "path": "dist/standalone/semantic-graph.js",
+    "sha256": "75BDBBC33292D2A0DF92400F15D7403AD7FCADD037F3351E875AB16FC7D87E67",
+    "bytes": 1453175
+  }
+]

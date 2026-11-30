@@ -1,0 +1,24 @@
+syncSource:
+  replicaSet:
+    hostAndPort: mongo:27017
+    scramAuth:
+      username: search_sync
+      passwordFile: /secrets/search-password
+      authSource: admin
+      tls:
+        enabled: false
+  replicationReader:
+    readPreference: secondaryPreferred
+storage:
+  dataPath: /data/mongot
+server:
+  grpc:
+    address: search:27028
+    tls:
+      mode: disabled
+metrics:
+  enabled: false
+healthCheck:
+  address: search:8080
+logging:
+  verbosity: INFO

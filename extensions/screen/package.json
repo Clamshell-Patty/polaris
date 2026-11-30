@@ -1,0 +1,8 @@
+{
+  "name": "dsh-screen",
+  "license": "GPL-3.0-only",
+  "version": "0.1.0-local",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs"
+}

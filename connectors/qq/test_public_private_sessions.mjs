@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {Session} from '@deepseek-ai/dsh-session';
+import {createUserMessage} from '@deepseek-ai/dsh-llm';
+import {installPublicPrivateSessions} from './qq_dsh_gate.mjs';
+
+let seq=0, resets=0, enabled=false;
+const old=Session.create('onebot-private-old');
+old.append('user/message',createUserMessage({source:{kind:'user'},content:[{type:'text',text:'synthetic old memory'}]}),{surfaceOp:'append'});
+let current={agent:{session:old},busy:false};
+const bridge={ensureChat:async()=>current,resetChat:async()=>{resets++;current={agent:{session:Session.create('onebot-private-new-'+ ++seq)},busy:false};}};
+const dispose=installPublicPrivateSessions(bridge,()=>enabled);
+const [one,two]=await Promise.all([bridge.ensureChat('private:123'),bridge.ensureChat('private:123')]);
+assert.equal(resets,1);assert.equal(one,two);assert.notEqual(one.agent.session,old);
+assert(old.seq>0,'old session must remain intact');
+assert.equal(await bridge.ensureChat('private:123'),one);assert.equal(resets,1);
+enabled=true;
+assert.notEqual(await bridge.ensureChat('private:123'),one,'changing the switch starts a fresh context');
+assert.equal(resets,2);
+current={agent:{session:old},busy:false};
+assert.notEqual((await bridge.ensureChat('private:123')).agent.session,old,'switching back must reset again');
+assert.equal(resets,3);
+dispose();
+console.log('Fresh QQ private sessions preserve and refuse to resume old history.');

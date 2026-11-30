@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const nodes=new Map();
+const make=()=>({textContent:'',title:'',style:{},previousElementSibling:{textContent:''},children:[{setAttribute(k,v){this[k]=v;}},{setAttribute(k,v){this[k]=v;}}],querySelector(s){return this.children[s==='polygon'?0:1];}});
+const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
+const context={window:{},document:{getElementById:get,querySelectorAll:()=>[]},Date};
+vm.runInNewContext(fs.readFileSync(new URL('./monitor.js',import.meta.url),'utf8'),context);
+assert.equal(get('gpuN').textContent,'—');
+const sample={available:true,sampledAt:Date.now(),state:'idle',model:'example',values:{gpu:0,vram:2},limits:{vram:4},queue:0};
+context.window.polarisMetrics(sample);assert.equal(get('gpuN').textContent,'0 %');assert.equal(get('vramN').textContent,'2.0 / 4.0 GB');assert.equal(get('preN').textContent,'—');
+assert(get('gpuS').children[1].points);assert(!get('gpuS').children[1].points.includes('NaN'));
+context.window.polarisMetrics({...sample,sampledAt:Date.now()-20000});assert.equal(get('gpuN').textContent,'—');assert.equal(get('gpuS').children[1].points,'');assert.equal(get('stN').textContent,'UNAVAILABLE');
+context.window.polarisMetrics({...sample,sampledAt:Date.now()+2,state:'idle',values:{dec:42.5,spd:42.5}});assert.equal(get('decN').textContent,'LAST 42.5 t/s','idle keeps the last decode value');assert(get('decS').children[1].points.endsWith(',33'),'idle line drops to zero');
+context.window.polarisMetrics({...sample,sampledAt:Date.now()+3,state:'generating',values:{dec:40}});assert.equal(get('decN').textContent,'40.0 t/s','generating shows the live value');assert(!get('decS').children[1].points.endsWith(',33'));
+console.log('PASS: real zero displayed, absent sensor unavailable, stale reading and curve cleared.');

@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+import {registerDraft,draftAreas} from './draft.mjs';import {submitQuestion,questionResult,waitingQuestions} from './questions.mjs';
+import {defaultTrust} from './trust.mjs';
+import {createUserMessage} from '@deepseek-ai/dsh-llm';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'ppis-questions-')),config=path.join(root,'.private/ppis/learning-settings.json');fs.mkdirSync(path.dirname(config),{recursive:true});
+let configValue={draftAnswer:true,waitingQuestions:true};const save=()=>fs.writeFileSync(config,JSON.stringify(configValue));save();
+const events=[],hooks={},registered=[];let policy='ask',decision='allowed-once',approvalCalls=0,approvedText='',duringApproval;
+const session={id:'synthetic-owner',header:{},get seq(){return events.length;},eventAt:i=>events[i],requestHeader:()=>({config:{}})};
+const ctx={on:(n,f)=>hooks[n]=f,tools:{register:t=>registered.push(t)},llm:{registration:()=>({adapter:{current:()=>({}),modelOf:()=>({baseUrl:'http://127.0.0.1:8080'})}})},approval:{effectivePolicy:()=>policy,request:async r=>{approvalCalls++;approvedText=r.reason.split('\n\n').slice(1).join('\n\n');if(duringApproval)await duringApproval();return decision;}}};
+const exec={agent:{session},signal:new AbortController().signal,callId:'synthetic-question'};
+const args={question:'Which format?',answer:'Use a table.',reason:'PRIVATE REASON MUST STAY HERE',area:draftAreas[0]};
+const draftFolder=path.join(root,'.private/learning-pilot/drafts');
+const outcomes=()=>fs.existsSync(draftFolder)?fs.readdirSync(draftFolder).filter(f=>f.endsWith('.outcome.json')):[];
+try{
+ registerDraft(ctx,{root});const draft=registered.find(t=>t.name==='ppis_draft'),tool=registered.find(t=>t.name==='ppis_question');
+ const q=submitQuestion(root,args.question);assert.deepEqual(questionResult(root,q.id),{id:q.id,status:'waiting'});
+ const prompt=await hooks['system-prompt/assemble']({},exec,async()=>({contexts:[]}));assert(prompt.contexts.some(c=>c.text.startsWith('1 questions waiting')));assert(!JSON.stringify(prompt).includes(args.question));
+ assert.equal(JSON.parse(await tool.execute({action:'read',id:q.id},exec)).question,args.question);
+ await draft.execute({...args,questionId:q.id},exec);
+ const approve=()=>tool.execute({action:'approve',id:q.id,version:1},exec);
+ for(const value of ['never',undefined]){policy=value;assert.equal(JSON.parse(await approve()).status,'waiting');}assert.equal(approvalCalls,0);assert.equal(outcomes().length,0);
+ policy='ask';for(const value of ['unavailable','cancelled']){decision=value;assert.equal(JSON.parse(await approve()).status,'waiting');}assert.equal(outcomes().length,0);
+ const msg=createUserMessage({source:{kind:'user'},content:[{type:'text',text:'used'}]}),entry={kind:'enter',messages:[msg]};const result=await hooks['agent/pre-step']({...exec,messages:[msg]},async()=>entry);assert.equal(result,entry);assert.equal(outcomes().length,0);
+ await draft.execute({...args,questionId:q.id,answer:'Use bullets.  Preserve spaces.'},exec);await assert.rejects(approve(),/Draft changed/);
+ decision='allowed-once';duringApproval=async()=>{await assert.rejects(draft.execute({...args,questionId:q.id},exec),/being edited or approved/);};
+ const settled=JSON.parse(await tool.execute({action:'approve',id:q.id,version:2},exec));assert.equal(settled.outcome,'edited');const answer=questionResult(root,q.id).answer;assert.equal(answer,'Use bullets.  Preserve spaces.');assert.equal(answer,approvedText);assert(!JSON.stringify(questionResult(root,q.id)).includes(args.reason));assert.equal(outcomes().length,1);assert.equal(waitingQuestions(root).length,0);
+ await assert.rejects(tool.execute({action:'approve',id:q.id,version:2},exec),/settled/);await hooks['agent/pre-step']({...exec,messages:[msg]},async()=>entry);assert.equal(outcomes().length,1);
+ duringApproval=null;const rejected=submitQuestion(root,args.question);await draft.execute({...args,questionId:rejected.id},exec);decision='rejected';await tool.execute({action:'approve',id:rejected.id,version:1},exec);assert.equal(questionResult(root,rejected.id).status,'rejected');assert.equal(outcomes().length,2);
+ for(const s of [{...session,id:'onebot-private-1'},{...session,header:{parentSession:'parent'}},{...session,seq:1,eventAt:()=>({type:'plugin:polaris/ppis-speaker',data:{speaker:'chatgpt'}})}])await assert.rejects(tool.execute({action:'list'},{...exec,agent:{session:s}}),/private owner/);
+
+ const other={...session,id:'synthetic-other'},otherExec={...exec,agent:{session:other},callId:'ordinary-other'};
+ await draft.execute(args,otherExec);
+ const cross=submitQuestion(root,args.question);await draft.execute({...args,questionId:cross.id},exec);await draft.execute({...args,questionId:cross.id},otherExec);
+ await hooks['agent/pre-step']({...otherExec,messages:[msg]},async()=>entry);assert.equal(outcomes().length,2,'queued draft in another chat must block fallback to ordinary draft');
+ await hooks['agent/pre-step']({...exec,messages:[msg]},async()=>entry);assert.equal(outcomes().length,2);
+ const trust=defaultTrust();trust.enabled=true;trust.areas[args.area].level='off';const trustFile=path.join(path.dirname(config),'trust-settings.json');fs.writeFileSync(trustFile,JSON.stringify(trust));await assert.rejects(tool.execute({action:'approve',id:cross.id,version:2},exec),/Off/);await assert.rejects(draft.execute({...args,questionId:cross.id},exec),/Off/);assert.equal(outcomes().length,2);trust.areas[args.area].level='ask';fs.writeFileSync(trustFile,JSON.stringify(trust));
+ configValue.draftAnswer=false;save();await assert.rejects(tool.execute({action:'approve',id:cross.id,version:2},exec),/off/);assert.equal(questionResult(root,cross.id).status,'waiting');configValue.draftAnswer=true;
+ configValue.waitingQuestions=false;save();assert.throws(()=>submitQuestion(root,'test'),/off/);await assert.rejects(tool.execute({action:'list'},exec),/off/);
+ console.log('PASS queued questions: count-only notice; never/unavailable/cancelled uncounted; edits/stale approval; exact release; once-only shared outcomes; queued words ignored; private/off gates. No model call.');
+}finally{fs.rmSync(root,{recursive:true,force:true});}

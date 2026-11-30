@@ -1,0 +1,67 @@
+{
+  "values": {
+    "launchDshCwd": "<dsh-folder>",
+    "launchDshEntry": "<dsh-folder>\\<dsh-start-script>",
+    "launchDshRequired0": "<dsh-folder>\\package.json",
+    "controllerStateDir": "<dsh-folder>\\.dsh-local\\launchpad",
+    "controllerRecoveryModule": "<dsh-folder>\\extensions\\<recovery-extension>\\recover-user-state.mjs",
+
+    "launchStrataCwd": "<model-server-folder>",
+    "launchStrataEntry": "<model-server-folder>\\<start-script>",
+    "launchStrataModel": "<model-file-or-name>",
+    "launchStrataRequired0": "<model-server-folder>\\<required-file-1>",
+    "launchStrataRequired1": "<model-server-folder>\\<required-file-2>",
+    "launchStrataRequired2": "<model-server-folder>\\<required-file-3>",
+    "strataRamProfile": "<optional: launch profile JSON with --low-ram or --no-low-ram, relative to the model-server folder>",
+
+    "launchLmStudioExe": "<optional: LM Studio executable>",
+    "launchLmStudioCli": "<optional: lms command>",
+
+    "ppisToken": "<polaris-folder>\\.private\\ppis\\service-token",
+
+    "phoneProjectRoot": "<optional: phone helper folder>",
+    "launchPhoneCwd": "<optional: phone helper folder>",
+    "launchPhoneHostname": "<optional: tailnet-host>",
+    "phoneDshUrl": "<optional: https://tailnet-host/dsh-path>",
+    "phoneStrataUrl": "<optional: https://tailnet-host/strata-path>",
+    "phoneLoginUrl": "<optional: http://127.0.0.1:phone-login-port>",
+    "phonePolarisUrl": "<optional: https://tailnet-host/polaris-path>",
+
+    "qqTransportUrl": "<optional: http://127.0.0.1:transport-port>",
+    "qqTransportLauncher": "<optional: transport launcher script>",
+    "qqGateUrl": "<optional: http://127.0.0.1:gate-port>",
+    "qqRouterLauncher": "<optional: router launcher script>",
+    "launchTulpaCwd": "<optional: QQ data and runtime folder>",
+    "launchTulpaEntry": "<optional: transport start script>",
+    "launchTulpaRequired0": "<optional: transport required file>",
+    "launchTulpaRequired1": "<optional: transport required file>",
+    "launchTulpaRequired2": "<optional: transport required file>",
+    "launchTulpaRequired3": "<optional: transport required file>",
+    "launchChatRouterCwd": "<optional: polaris-folder>\\connectors\\qq",
+    "launchChatRouterEntry": "<optional: router start script>",
+    "launchChatRouterStopEntry": "<optional: router stop script>",
+    "launchChatRouterRequired0": "<optional: router required file>",
+    "launchChatRouterRequired1": "<optional: router python.exe>",
+
+    "sitrepStateDir": "<polaris-folder>\\.private\\sitrep",
+    "sitrepProjectRoot": "<optional: speech engine folder>",
+
+    "petProbeUrl": "<optional>",
+    "launchPetCwd": "<optional>",
+    "launchPetExe": "<optional>",
+    "blenderProbeUrl": "<optional>",
+    "launchBlenderExe": "<optional>",
+
+    "timeZone": "UTC",
+    "memoryLanguages": {"critical": "en", "other": "en"},
+    "memeBlockedRoots": [],
+    "qqOwnerTitle": "owner",
+    "qqBotNames": ["Polaris"],
+    "qqBotInitial": "",
+    "qqReplyRequiredTerms": [],
+    "qqCommandAliases": {},
+    "lockedTrustAreas": [],
+    "extraToolLabels": {},
+    "extraToolFunctions": {}
+  }
+}

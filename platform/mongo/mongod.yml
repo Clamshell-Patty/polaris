@@ -1,0 +1,16 @@
+storage:
+  dbPath: /data/db
+net:
+  port: 27017
+  bindIpAll: true
+replication:
+  replSetName: polaris_test
+security:
+  authorization: enabled
+  keyFile: /secrets/keyfile
+setParameter:
+  searchIndexManagementHostAndPort: search:27028
+  mongotHost: search:27028
+  skipAuthenticationToSearchIndexManagementServer: false
+  useGrpcForSearch: true
+  searchTLSMode: disabled

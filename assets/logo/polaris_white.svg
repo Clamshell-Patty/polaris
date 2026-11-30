@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Polaris logo — white with yellow accent</title>
+  <g transform="translate(98 0.5)">
+    <path fill="#FFFFFF" d="M 183.5 57 L 295 57 L 557.4 511.8 L 375.4 827 L 264 827 L 446 511.8 Z"/>
+    <path fill="#FFFFFF" d="M 401 57 L 512.5 57 L 644.5 286 L 533 286 Z"/>
+    <path fill="#FFD500" d="M 239 870 L 350.5 870 L 295 966 L 183.5 966 Z"/>
+  </g>
+</svg>

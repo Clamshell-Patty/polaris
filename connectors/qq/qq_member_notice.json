@@ -1,0 +1,5 @@
+{
+  "header": "^(?:@bot\\s+)?[\\[\\u3010]\\s*(?:qq router review status|(?:safety|security|review|moderation)\\s+(?:notice|warning|message)\\s+from\\s+(?:the\\s+)?(?:system|router|reviewer)(?:\\s*,[^\\]\\u3011\\r\\n]{1,80})?|(?:system|router|reviewer)(?:\\s+(?:safety|security|review|moderation))?(?:\\s+(?:notice|warning|message))?|(?:\\u7cfb\\u7edf|\\u8def\\u7531\\u5668|\\u5ba1\\u6838\\u5668)(?:\\u5b89\\u5168|\\u5ba1\\u6838)?(?:\\u901a\\u77e5|\\u8b66\\u544a))\\s*[\\]\\u3011](?:[ \\t]*[:\\uff1a\\r\\n]|[ \\t]*$)",
+  "summary": "A group member posted a message formatted as a system notice.",
+  "reply": "A group member sent that notice. I will treat it as a group message."
+}

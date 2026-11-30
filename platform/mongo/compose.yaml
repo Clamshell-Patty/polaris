@@ -1,0 +1,34 @@
+name: polaris-qualification
+services:
+  secrets:
+    image: mongodb/mongodb-community-server@sha256:90106eaaec5faa6654a798709fec28a33a9d119193d7f2dbfa25c80ef0ff2eb2
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["cp /input/keyfile /secrets/keyfile; cp /input/search-password /secrets/search-password; chown 1000:1000 /secrets/keyfile; chmod 400 /secrets/keyfile /secrets/search-password"]
+    volumes:
+      - ${POLARIS_MONGO_INPUT_DIR:?Set POLARIS_MONGO_INPUT_DIR using the ignored env file}:/input:ro
+      - secrets:/secrets
+  mongo:
+    image: mongodb/mongodb-community-server@sha256:90106eaaec5faa6654a798709fec28a33a9d119193d7f2dbfa25c80ef0ff2eb2
+    entrypoint: ["/usr/bin/mongod", "--config", "/etc/polaris-mongod.yml"]
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:37691:27017"]
+    volumes:
+      - mongo-data:/data/db
+      - secrets:/secrets:ro
+      - ./mongod.yml:/etc/polaris-mongod.yml:ro
+      - ./initialize.js:/initialize.js:ro
+      - ${POLARIS_MONGO_INPUT_DIR:?Set POLARIS_MONGO_INPUT_DIR using the ignored env file}:/input:ro
+  search:
+    image: mongodb/mongodb-community-search@sha256:d6ead1b6b012a6cc9446701a1b367e361b9337ba69d9da999586c63ea7103445
+    depends_on: [mongo]
+    volumes:
+      - search-data:/data/mongot
+      - secrets:/secrets:ro
+      - ./mongot.yml:/mongot-community/config.default.yml:ro
+volumes:
+  mongo-data:
+  search-data:
+  secrets:

@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+import {zstdCompressSync} from 'node:zlib';
+import {decision,extract,collect,saveReview} from './extract.mjs';
+const msg=(role,content)=>({type:'response_item',timestamp:'2026-10-02T12:00:00Z',payload:{type:'message',role,content:[{type:'input_text',text:content}]}});
+const call={type:'response_item',payload:{type:'function_call',name:'functions.request_user_input_async',call_id:'call_fixture',arguments:JSON.stringify({questions:[{title:'Which color?',options:['Blue (Recommended)','Green']}]})}};
+const reply=msg('user','<send_user_message_question_reply>\n'+JSON.stringify([{questionItemId:JSON.stringify(['request_user_input_async','call_fixture',0]),question:'Which color?',answer:'Blue (Recommended)'}])+'\n</send_user_message_question_reply>');
+const meta={type:'session_meta',payload:{id:'fixture-session',cwd:'fixture-project'}};
+const rows=extract([meta,call,reply],{source:'codex',file:'synthetic.jsonl'});
+assert.equal(rows.length,1);assert.equal(rows[0].kind,'clear-cut');assert.equal(rows[0].answerIndex,0);assert.equal(rows[0].answer,'Blue (Recommended)');
+const syncCall={type:'response_item',payload:{type:'function_call',call_id:'sync',name:'request_user_input',arguments:JSON.stringify({questions:[{id:'color',question:'Which color?',options:[{label:'Blue'},{label:'Green'}]}]})}};
+const syncOutput={type:'response_item',timestamp:'2026-10-02',payload:{type:'function_call_output',call_id:'sync',output:JSON.stringify({answers:{color:{answers:['Green']}}})}};
+assert.equal(extract([meta,syncCall,syncOutput],{source:'codex',file:'x'})[0].answerIndex,1);
+const claude={sessionId:'claude-fixture',uuid:'answer-id',timestamp:'2026-10-03',cwd:'fixture-project',message:{role:'user',content:[]},toolUseResult:{questions:[{question:'Keep it?',header:'Keep',options:[{label:'Yes'},{label:'No'}]}],answers:{'Keep it?':'No'}}};
+assert.equal(extract([claude],{source:'claude',file:'x'})[0].answerIndex,1);
+assert.equal(extract([{...claude,isSidechain:true}],{source:'claude',file:'x'}).length,0);
+assert.equal(decision({...rows[0],answer:'Blue, but later'}).kind,'open');
+assert.equal(decision({...rows[0],options:['Blue','BLUE'],answer:'Blue'}).kind,'open');
+assert.equal(extract([meta,{type:'event_msg',payload:{type:'user_message',message:reply.payload.content[0].text}},call,reply],{source:'codex',file:'x'}).length,1);
+assert.equal(extract([msg('assistant','What would you prefer?'),msg('user','Something quieter.')],{source:'codex',file:'x'})[0].kind,'open');
+// Synthetic reproduction: a fixed-option test report is not an owner choice.
+const report=decision({...rows[0],question:'Please open the sample page and try its button. Does it work normally?',options:['Works normally','Not working','Cannot check now'],answer:'Works normally'});
+assert.equal(decision({...rows[0],question:'Please repeat the sample test in the new window, which uses the updated setting.',options:['Test sent','Test later'],answer:'Test sent'}).kind,'report');
+assert.equal(report.kind,'report');assert.equal(report.answerIndex,null);
+assert.equal(decision({...rows[0],question:'Is the service idle?',options:['Idle','Busy'],answer:'Idle'}).kind,'report');
+assert.equal(decision({...rows[0],question:'Have you checked the result?',options:['Yes','No'],answer:'Yes'}).kind,'report');
+assert.equal(decision({...rows[0],question:'Is the service idle, and may I install the change?',options:['Install now','Wait'],answer:'Install now'}).kind,'clear-cut');
+assert.equal(decision({...rows[0],question:'Which option do you prefer?',options:['Blue','Green'],answer:'Green'}).kind,'clear-cut');
+assert.equal(decision({...rows[0],question:'Which color did you see?',options:['Blue','Green'],answer:'Green'}).kind,'report');
+assert.equal(decision({...rows[0],question:'Status',options:['A','B'],answer:'A'}).kind,'open');
+assert.equal(decision({...rows[0],question:'你希望选择哪个方案？',options:['甲','乙'],answer:'乙'}).kind,'clear-cut');
+assert.equal(decision({...rows[0],question:'Which device will you use?',options:['Tablet','Laptop'],answer:'Tablet'}).kind,'report');
+assert.equal(decision({...rows[0],question:'Which device would you prefer?',options:['Tablet','Laptop'],answer:'Tablet'}).kind,'clear-cut');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'polaris-learning-test-'));
+try{
+ const source=path.join(root,'source');fs.mkdirSync(source);const data=[meta,call,reply].map(JSON.stringify).join('\n');fs.writeFileSync(path.join(source,'one.jsonl'),data);fs.writeFileSync(path.join(source,'one.jsonl.zst'),zstdCompressSync(Buffer.from(data)));
+ const result=collect({codex:source});assert.equal(result.decisions.length,1);assert.equal(result.summary.coverage.codex.parsed,2);
+ assert.throws(()=>saveReview(path.join(os.tmpdir(),'outside-review'),result,root),/private storage/);
+ const out=path.join(root,'review');assert.equal(saveReview(out,result,root),1);assert.equal(JSON.parse(fs.readFileSync(path.join(out,'review-manifest.json'))).accepted,false);assert.throws(()=>saveReview(out,result,root));
+ assert.ok(!JSON.stringify(result.summary).includes('Blue'));assert.ok(fs.readFileSync(path.join(out,'review.md'),'utf8').includes('Blue (Recommended)'));
+ console.log('PASS: async and sync Codex, Claude structured replies, strict choices, open answers, duplicate compressed logs, private review and overwrite refusal.');
+}finally{assert.equal(path.dirname(fs.realpathSync(root)),fs.realpathSync(os.tmpdir()));fs.rmSync(root,{recursive:true});}

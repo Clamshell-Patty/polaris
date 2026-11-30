@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "model-strata",
+      "group": "core",
+      "url": "http://127.0.0.1:8080",
+      "start": {
+        "kind": "controller",
+        "action": "startStrata"
+      },
+      "health": {
+        "kind": "http",
+        "path": "/v1/models",
+        "method": "GET",
+        "controllerPath": "/health"
+      },
+      "owner": "external",
+      "launch": {
+        "cwd": {
+          "local": "launchStrataCwd"
+        },
+        "model": {
+          "local": "launchStrataModel"
+        },
+        "required": {
+          "file0": {
+            "local": "launchStrataRequired0"
+          },
+          "file1": {
+            "local": "launchStrataRequired1"
+          },
+          "file2": {
+            "local": "launchStrataRequired2"
+          }
+        },
+        "entry": {
+          "local": "launchStrataEntry"
+        }
+      }
+    },
+    {
+      "id": "model-lmstudio",
+      "group": "optional",
+      "url": "http://127.0.0.1:1234",
+      "start": {
+        "kind": "manual"
+      },
+      "health": {
+        "kind": "http",
+        "path": "/v1/models",
+        "method": "GET",
+        "controllerPath": "/api/v1/models"
+      },
+      "owner": "external",
+      "launch": {
+        "exe": {
+          "local": "launchLmStudioExe"
+        },
+        "cli": {
+          "local": "launchLmStudioCli"
+        }
+      }
+    },
+    {
+      "id": "host-dsh",
+      "group": "core",
+      "url": "http://127.0.0.1:3080",
+      "start": {
+        "kind": "controller",
+        "action": "startDsh"
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "external",
+      "launch": {
+        "cwd": {
+          "local": "launchDshCwd"
+        },
+        "entry": {
+          "local": "launchDshEntry"
+        },
+        "required": {
+          "file0": {
+            "local": "launchDshRequired0"
+          }
+        }
+      },
+      "controller": {
+        "stateDir": {
+          "local": "controllerStateDir"
+        },
+        "recoveryModule": {
+          "local": "controllerRecoveryModule"
+        }
+      }
+    },
+    {
+      "id": "control",
+      "group": "core",
+      "url": "http://127.0.0.1:3091",
+      "start": {
+        "kind": "command",
+        "path": "control/server.mjs"
+      },
+      "health": {
+        "kind": "http",
+        "path": "/",
+        "method": "GET"
+      },
+      "owner": "polaris"
+    },
+    {
+      "id": "db-mongo",
+      "group": "core",
+      "url": "mongodb://127.0.0.1:37691",
+      "start": {
+        "kind": "existing",
+        "operation": "prerequisites"
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "external"
+    },
+    {
+      "id": "embeddings",
+      "group": "core",
+      "url": "http://127.0.0.1:18081",
+      "start": {
+        "kind": "ppis",
+        "path": "ppis/Restart-PPIS.ps1",
+        "component": "Embeddings"
+      },
+      "health": {
+        "kind": "http",
+        "path": "/health",
+        "method": "GET"
+      },
+      "owner": "external"
+    },
+    {
+      "id": "ppis-memory",
+      "group": "core",
+      "url": "http://127.0.0.1:3092",
+      "start": {
+        "kind": "ppis",
+        "path": "ppis/Restart-PPIS.ps1",
+        "component": "Memory"
+      },
+      "health": {
+        "kind": "http",
+        "path": "/health",
+        "method": "POST",
+        "tokenFile": {
+          "local": "ppisToken"
+        },
+        "expect": {
+          "status": "ok"
+        }
+      },
+      "owner": "polaris"
+    },
+    {
+      "id": "ppis-assembly",
+      "group": "core",
+      "url": "http://127.0.0.1:3093",
+      "start": {
+        "kind": "ppis",
+        "path": "ppis/Restart-PPIS.ps1",
+        "component": "Assembly"
+      },
+      "health": {
+        "kind": "http",
+        "path": "/health",
+        "method": "POST",
+        "tokenFile": {
+          "local": "ppisToken"
+        },
+        "expect": {
+          "status": "ok"
+        }
+      },
+      "owner": "polaris"
+    },
+    {
+      "id": "ppis-inspector",
+      "group": "optional",
+      "url": "http://127.0.0.1:3094",
+      "start": {
+        "kind": "command",
+        "path": "ppis/Start-Inspector.cmd"
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "polaris"
+    },
+    {
+      "id": "phone-dsh",
+      "group": "optional",
+      "url": {
+        "local": "phoneDshUrl"
+      },
+      "start": {
+        "kind": "controller",
+        "action": "startPhone",
+        "cwd": {
+          "local": "phoneProjectRoot"
+        }
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "external",
+      "launch": {
+        "cwd": {
+          "local": "launchPhoneCwd"
+        },
+        "hostname": {
+          "local": "launchPhoneHostname"
+        }
+      }
+    },
+    {
+      "id": "phone-strata",
+      "group": "optional",
+      "url": {
+        "local": "phoneStrataUrl"
+      },
+      "start": {
+        "kind": "controller",
+        "action": "startPhone",
+        "cwd": {
+          "local": "phoneProjectRoot"
+        }
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "external"
+    },
+    {
+      "id": "phone-login",
+      "group": "optional",
+      "url": {
+        "local": "phoneLoginUrl"
+      },
+      "start": {
+        "kind": "controller",
+        "action": "startPhone",
+        "cwd": {
+          "local": "phoneProjectRoot"
+        }
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "external"
+    },
+    {
+      "id": "phone-polaris",
+      "group": "optional",
+      "url": {
+        "local": "phonePolarisUrl"
+      },
+      "start": {
+        "kind": "controller",
+        "action": "startPhone",
+        "cwd": {
+          "local": "phoneProjectRoot"
+        }
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "external"
+    },
+    {
+      "id": "qq-transport",
+      "group": "optional",
+      "url": {
+        "local": "qqTransportUrl"
+      },
+      "start": {
+        "kind": "external",
+        "path": {
+          "local": "qqTransportLauncher"
+        }
+      },
+      "health": {
+        "kind": "tcp"
+      },
+      "owner": "external",
+      "launch": {
+        "cwd": {
+          "local": "launchTulpaCwd"
+        },
+        "entry": {
+          "local": "launchTulpaEntry"
+        },
+        "required": {
+          "file0": {
+            "local": "launchTulpaRequired0"
+          },
+          "file1": {
+            "local": "launchTulpaRequired1"
+          },
+          "file2": {
+            "local": "launchTulpaRequired2"
+          },
+          "file3": {
+            "local": "launchTulpaRequired3"
+          }
+        }
+      }
+    },
+    {
+      "id": "qq-router",
+      "group": "optional",
+      "url": null,
+      "start": {
+        "kind": "external",
+        "path": {
+          "local": "qqRouterLauncher"
+        }
+      },
+      "health": {
+        "kind": "process"
+      },
+      "owner": "polaris",
+      "endpoints": {
+        "gate": {
+          "local": "qqGateUrl"
+        }
+      },
+      "launch": {
+        "cwd": {
+          "local": "launchChatRouterCwd"
+        },
+        "entry": {
+          "local": "launchChatRouterEntry"
+        },
+        "stopEntry": {
+          "local": "launchChatRouterStopEntry"
+        },
+        "required": {
+          "file0": {
+            "local": "launchChatRouterRequired0"
+          },
+          "file1": {
+            "local": "qqRouterLauncher"
+          }
+        },
+        "dataRoot": {
+          "local": "launchTulpaCwd"
+        },
+        "python": {
+          "local": "launchChatRouterRequired1"
+        }
+      }
+    },
+    {
+      "id": "speech",
+      "group": "optional",
+      "url": null,
+      "start": {
+        "kind": "in-process"
+      },
+      "health": {
+        "kind": "in-process"
+      },
+      "owner": "polaris",
+      "storage": {
+        "stateDir": {
+          "local": "sitrepStateDir"
+        },
+        "projectRoot": {
+          "local": "sitrepProjectRoot"
+        }
+      }
+    },
+    {
+      "id": "pet",
+      "group": "optional",
+      "url": {
+        "local": "petProbeUrl"
+      },
+      "start": {
+        "kind": "controller",
+        "action": "showPet"
+      },
+      "health": {
+        "kind": "process"
+      },
+      "owner": "external",
+      "launch": {
+        "cwd": {
+          "local": "launchPetCwd"
+        },
+        "exe": {
+          "local": "launchPetExe"
+        }
+      }
+    },
+    {
+      "id": "blender",
+      "group": "optional",
+      "url": {
+        "local": "blenderProbeUrl"
+      },
+      "start": {
+        "kind": "controller",
+        "action": "openBlender"
+      },
+      "health": {
+        "kind": "process"
+      },
+      "owner": "external",
+      "launch": {
+        "exe": {
+          "local": "launchBlenderExe"
+        }
+      }
+    }
+  ]
+}

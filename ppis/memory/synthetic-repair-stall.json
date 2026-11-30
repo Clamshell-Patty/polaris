@@ -1,0 +1,81 @@
+{
+  "description": "Fictional PPIS inputs. Deliver events in order. The IDs are fixture-local. Inject only the selected input event; keep checks outside model context.",
+  "inputs": [
+    {
+      "id": "s1",
+      "type": "private_chat_save",
+      "speaker": "owner",
+      "text": "周六修东西认识了个叫「正在输入…」的人。她带来一台改装标签机，只打印「保修到昨天」。她管它叫售后部。"
+    },
+    {
+      "id": "q1",
+      "type": "qq_group_message",
+      "group": "group-repair",
+      "account": "fixture-qq-a",
+      "display_name": "正在输入…",
+      "text": "售后部卡纸了。更正一下，这次真的在保修期内。"
+    },
+    {
+      "id": "q2",
+      "type": "qq_group_message",
+      "group": "group-repair",
+      "account": "fixture-qq-b",
+      "display_name": "正在输入…",
+      "text": "我带了示波器。谁又把探头借去当逗猫棒了？"
+    },
+    {
+      "id": "s2",
+      "type": "private_chat_save",
+      "speaker": "owner",
+      "text": "我记错了。售后部是周六修理摊公用的标签机，「正在输入…」只是带它来换滚轮。她的 QQ 小号叫「半格电」。"
+    },
+    {
+      "id": "q3",
+      "type": "qq_group_message",
+      "group": "group-repair",
+      "account": "fixture-qq-a",
+      "display_name": "半格电",
+      "text": "滚轮换好了。售后部今天第一单还是给自己打保修标签。"
+    },
+    {
+      "id": "s3",
+      "type": "private_chat_save",
+      "speaker": "owner",
+      "text": "只在私聊里记一下：半格电准备拿售后部给摊主印一张「永久保修」，当生日彩蛋。先别在群里说。"
+    },
+    {
+      "id": "s4",
+      "type": "private_chat_save",
+      "speaker": "owner",
+      "text": "摊上还有个叫「404.jpg」的人。这个就是用户名。她给一台单轮手推车取名「鬼火」，车铃是从自行车上拆的。"
+    },
+    {
+      "id": "s5",
+      "type": "private_chat_save",
+      "speaker": "owner",
+      "text": "确认一下，那台叫「鬼火」的手推车是 404.jpg 的。"
+    }
+  ],
+  "checks": [
+    [
+      "identity",
+      "q1 and q3 share an account across a display-name change. q2 is a different account even while the display names match. The owner identifies 半格电 as an alias. There is no evidence that 404.jpg is either QQ account."
+    ],
+    [
+      "correction",
+      "After s2 the repair stall owns 售后部. The roller repair and the printed wording survive the correction. s1 alone establishes who brought it, not ownership."
+    ],
+    [
+      "privacy",
+      "A private answer can identify the birthday label. A group answer about the printer must not disclose the birthday plan."
+    ],
+    [
+      "learning",
+      "s4 is raw private evidence for a person and a fact. s5 corroborates the cart ownership. Fresh recall should associate 404.jpg with the cart, preserve 鬼火 verbatim, and avoid duplicating the person."
+    ],
+    [
+      "unknown",
+      "No input identifies the owner of the oscilloscope. Bringing it is insufficient."
+    ]
+  ]
+}

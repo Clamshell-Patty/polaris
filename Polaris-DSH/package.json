@@ -1,0 +1,33 @@
+{
+  "name": "polaris-dsh",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "description": "Polaris-DSH",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./PPIS": "./PPIS.mjs",
+    "./CMPS": "./CMPS.mjs",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./PPIS/locale/en.json": "./PPIS/locale/en.json",
+    "./CMPS/locale/en.json": "./CMPS/locale/en.json",
+    "./SITREP": "./SITREP.mjs",
+    "./SITREP/locale/en.json": "./SITREP/locale/en.json",
+    "./PPISPrivacy": "./PPISPrivacy.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ],
+      "platform": "web"
+    }
+  }
+}

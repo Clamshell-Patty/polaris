@@ -1,0 +1,30 @@
+.env
+.env.*
+!.env.example
+*.log
+
+# Local Polaris identities, roles and settings
+.private/
+
+# Generated outputs and historical recovery material
+/backups/
+/desktop/bin/
+/desktop/obj/
+/desktop/vendor/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated QQ settings, atomic writes, state and installer recovery files
+**/config/chat-router/policy.local.json
+**/config/chat-router/.policy-*.local.json
+**/config/chat-router/review-model.local.json
+**/config/chat-router/review-model.local.json.*.tmp
+**/config/chat-router/dsh-gate.local.json
+.chat-router/
+**/config/voice.local.json
+**/.dsh-local/updates/runs/
+
+# External phone configuration is never part of this source repository
+/integrations/tailscale/

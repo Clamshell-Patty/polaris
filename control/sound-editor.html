@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>SitRep sound editor</title>
+<style>:root{color-scheme:dark}body{background:#151515;color:#eee;font:15px system-ui;margin:24px}button,input,select{font:inherit;padding:8px;margin:4px}#viewport{max-height:65vh;overflow:auto;margin:16px 0}#status{color:#e5c547}label{display:inline-block;margin-right:12px}</style>
+<h1 id="title">SitRep sound editor</h1><p>Draw notes by dragging empty space. Select and drag notes to move them; drag an edge to resize. Right-click selected notes for Delete. C2–B6 · 60 keys · 32 beats · sixteenth-note snap. Playback cuts off at 16 seconds regardless of tempo.</p>
+<label>Tempo <input id="bpm" type="number" min="30" max="300" value="120"> BPM</label><label>Sound <select id="wave"><option>sine</option><option>triangle</option><option>square</option><option>sawtooth</option></select></label>
+<button id="play" disabled>Play</button><button id="stop">Stop</button><button id="save" disabled>Save</button><button id="reload">Reload saved</button><p id="status" role="status">Loading preset…</p>
+<div id="viewport"><webaudio-pianoroll id="roll" width="1600" height="1080" editmode="dragpoly" timebase="16" xrange="128" yrange="60" yoffset="36" snap="1" grid="4" markstart="0" markend="128" loop="0"></webaudio-pianoroll></div>
+<p>Editor component: g200kg/webaudio-pianoroll, Apache-2.0. Changes are saved to the existing SitRep library. Close this browser tab when finished.</p>
+<script src="/webaudio-pianoroll.js"></script><script src="/sounds-browser.js"></script><script src="/sound-editor.js"></script></html>

@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/eamars/AsunaCognitionCore",
+  "commit": "cc8c0062713242801fe5cd6f53cf47fcf979717b",
+  "pythonVersion": [
+    3,
+    13,
+    3
+  ],
+  "patchSha256": "d5afa2f1e3ad323bc57ea52c448c7da715db08c0371e8427bf8e42b3b7f5339d",
+  "crlfFiles": [
+    "python/asuna/context.py",
+    "python/asuna/render.py"
+  ]
+}

@@ -1,0 +1,115 @@
+/* Polaris skin — PPIS Visualization.
+   Layout geometry inherited from the working adapter; palette/type/shape replaced.
+   Upstream bundle (sg__/g3__/og__) is restyled by override only, never edited. */
+
+:root{--deep:#000;--panel:#070707;--line:#26282b;--ink:#fff;--dim:#8b8f96;--yel:#FFD500;--warn:#c8323c}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#1a1c1f #000}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:#1a1c1f;border:1px solid #26282b}
+html,body{margin:0;width:100%;height:100%;background:var(--deep);color:var(--ink);font:13px system-ui,'Segoe UI',Helvetica,Arial,sans-serif;overflow:hidden}
+:focus-visible{outline:1px solid var(--yel);outline-offset:1px}
+
+/* header — single-row toolbar; the deck tab already names the page, no brand plate */
+header{height:54px;padding:0 16px;border-bottom:1px solid var(--line);position:relative;z-index:20;background:var(--deep);display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+#counts{color:var(--dim);font-size:11px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+#corpus{max-width:290px;flex:none}
+.nav{display:flex;gap:8px;align-items:center;flex:none}
+.nav a,button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:0;padding:7px 10px}
+.nav a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);text-decoration:none}
+.nav a[aria-current]{background:var(--yel);color:#000;border-color:var(--yel);font-weight:600}
+button{cursor:pointer;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+button:hover,.nav a:hover{border-color:#3a3d42;color:var(--ink)}
+#visKill{margin-left:auto}#detailsToggle{margin-left:0}#description{font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#refresh{border-color:var(--yel)!important;color:var(--yel)!important;font-size:9px!important;letter-spacing:3px;flex:none}
+@media(max-width:1700px){header{gap:8px}#counts{font-size:10px;letter-spacing:1px}#corpus{max-width:170px}}
+
+/* graph stage — the accepted gradient + star compositing untouched */
+#app{position:absolute!important;left:0!important;right:360px!important;top:54px!important;bottom:0!important;width:auto!important;height:auto!important;overflow:hidden}
+#app .sg,#app .g3{background:linear-gradient(180deg,#03101c 0%,#02141f 30%,#010a12 65%,#000 100%)!important}
+#app .sg__canvas,#app .g3__canvas{mix-blend-mode:screen}
+.memory-stars{position:absolute;pointer-events:none;z-index:1}
+body[data-multiple-spaces="true"] .sg__search{display:none}
+
+/* right rail — owner list and detail */
+body>aside{position:absolute;top:54px;right:0;bottom:0;width:360px;border-left:1px solid var(--line);overflow:auto;background:var(--deep);padding:16px;transition:width .25s ease,padding .25s ease}
+aside h2{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.filters{display:flex;gap:6px}input{min-width:0;width:100%;font-size:12px}select{max-width:120px;font-size:12px}
+#listCount{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:10px 0}
+#memories{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.memory{text-align:left;display:flex;flex-direction:column;gap:4px;background:var(--panel);text-transform:none;letter-spacing:0;font-size:13px;border:1px solid var(--line)}
+.memory:hover{border-color:#3a3d42;background:#0b0c0e}
+.memory span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.memory small{font-size:11px}
+#detail{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+#selection{font-size:15px;overflow-wrap:anywhere}
+#meta{font-size:12px;color:var(--dim);line-height:1.6}
+#body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:13px system-ui;background:var(--panel);border:1px solid var(--line);padding:10px;max-height:35vh;overflow:auto}
+.neighbor{display:block;width:100%;text-align:left;margin:5px 0;font-size:12px;text-transform:none;letter-spacing:0;background:transparent;border-color:transparent;border-bottom:1px solid var(--line);border-radius:0;padding:5px 2px}
+
+/* status line — merged into the stage bottom row; the bundle hud is mirrored into it */
+footer{position:absolute;bottom:0;left:10px;right:360px;display:flex;align-items:flex-end;gap:14px;padding:0 0 14px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);background:none;border:none;z-index:12;pointer-events:none}
+#app [class*="__hud"]{display:none!important}
+footer span{white-space:nowrap;flex:none}
+footer #description{flex:1 1 auto;min-width:0}
+#snapStamp{color:var(--dim);font-size:11px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;flex:none}
+.hint{font-size:12px;color:#6d7278;line-height:1.5}
+@media(max-width:1000px){#description{display:none}#counts{font-size:10px}body>aside{width:300px}#app{right:300px!important}footer .credit{display:none}}
+
+/* DETAILS collapse state — last in file so it wins over the media query */
+#detailsToggle{color:var(--dim)!important;border-color:#555!important}
+body:not([data-details="no"]) #detailsToggle{color:var(--yel)!important;border-color:var(--yel)!important}
+body[data-details="no"]>aside{width:0;padding-left:0;padding-right:0;border-left:none;overflow:hidden}
+body[data-details="no"] #app{right:0!important}
+body[data-details="no"] footer{right:16px}
+
+/* master kill switch — stage goes black with a hairline X and a stamped restart prompt */
+#killOverlay{position:absolute;top:54px;left:0;right:360px;bottom:0;background:#000;z-index:10;display:none}
+body[data-vis="off"] #killOverlay{display:block}
+body[data-vis="off"] #app{display:none!important}
+body[data-vis="off"] #visKill{display:none}
+body[data-details="no"] #killOverlay{right:0}
+#killOverlay svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#killOverlay line{stroke:#fff;stroke-width:1;opacity:.35;vector-effect:non-scaling-stroke}
+.killWrap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.killTitle{font-family:'F16';font-weight:700;font-size:clamp(20px,2.4vw,36px);letter-spacing:12px;text-transform:uppercase;color:var(--ink);text-shadow:0 0 28px rgba(255,255,255,.16)}
+#visStart{margin-top:20px;background:#000;border:1px solid var(--yel);color:var(--yel);border-radius:0;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:9px 20px;cursor:pointer}
+#visStart:hover{background:var(--yel);color:#000}
+
+/* ===== upstream bundle skin (sg__/g3__/og__ by substring, prefixes differ per view) ===== */
+#app [class*="__"]{border-radius:0!important}
+#app .sg,#app .g3,#app .og{--accent:#FFD500!important}
+
+/* solid black cards; glassmorphism is not in the language and PrintWindow hates it */
+#app [class*="__toolbar"],#app [class*="__legend"],#app [class*="__side"],#app [class*="__panel"],#app [class*="__dock"],#app [class*="__tip"]{
+  background:#050505!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:1px solid var(--line)!important;box-shadow:none!important}
+#app [class*="__card"]:not([class*="-dot"]):not([class*="-t"]):not([class*="-title"]):not([class*="-sub"]){
+  background:#050505!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:1px solid var(--line)!important;box-shadow:none!important}
+
+/* chips, toggles, transport buttons — outlined stamps, gold active */
+#app [class*="__chip"],#app [class*="__tbtn"],#app [class*="__switch"]{
+  border-radius:0!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--dim)!important;
+  font-size:10px!important;letter-spacing:2px;text-transform:uppercase}
+#app [class*="__chip"]:hover,#app [class*="__tbtn"]:hover{border-color:#3a3d42!important;color:var(--ink)!important;background:#0b0c0e!important}
+#app [class*="__chip"].is-active,#app [class*="__tbtn"].is-active,#app [class*="__switch"].is-active{
+  border-color:var(--yel)!important;color:var(--yel)!important;background:transparent!important}
+
+/* search wells and inputs inside the stage */
+#app [class*="__search"]{border-radius:0!important;border:1px solid var(--line)!important;background:#050505!important;color:var(--dim)!important}
+#app [class*="__search"] input{color:var(--ink)!important}
+#app [class*="__slider"],#app [class*="__speed"]{accent-color:var(--yel)}
+
+/* micro-label typography — eyebrow/stamp register */
+#app [class*="__title"],#app [class*="__sec-h"],#app [class*="__sec-t"]{font-size:10px!important;letter-spacing:3px;text-transform:uppercase;color:var(--dim)!important}
+#app [class*="__llabel"],#app [class*="__nlabel"],#app [class*="__label"]{color:#c8ced6!important}
+#app [class*="__ln"],#app [class*="__meta"],#app [class*="__hud"],#app [class*="__hint"]{color:var(--dim)!important;letter-spacing:1px}
+#app [class*="__score"]{color:var(--yel)!important}
+#app [class*="__open"]{background:var(--panel)!important;border:1px solid var(--yel)!important;color:var(--yel)!important;border-radius:0!important;font-size:9px!important;letter-spacing:3px;text-transform:uppercase}
+
+/* bundle build stamp collapses to just the stale warning; the date now lives beside Refresh in the header */
+#app [class*="__stamp"]{font-size:0!important}
+#app [class*="__stale"]{font-size:10px!important;letter-spacing:2px;text-transform:uppercase;color:var(--warn)!important}
+
+/* Polaris can be narrower than the benchmark: retain the row, scroll its controls. */
+header{overflow-x:auto;overflow-y:hidden}header>*{flex-shrink:0}header button{white-space:nowrap}
+

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Polaris event sounds</title><style>
+/* Polaris settings design. Ids and scripts unchanged. Control's font rule allows only its own files, so mono text uses Consolas. */
+:root{color-scheme:dark;--ink:#fff;--dim:#8b8f96;--line:#26282b;--yel:#FFD500;--grn:#3ddc84;--red:#c8323c;--mono:Consolas,"Lucida Console",monospace}
+html{background:#000}
+body{background:#000;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;margin:0;padding:30px 46px 70px;max-width:1180px;box-sizing:border-box}
+h1{font-size:clamp(36px,4vw,60px);font-weight:700;letter-spacing:-1.5px;line-height:1.02;margin:10px 0 22px;text-transform:none}
+h2,legend{display:block;width:100%;box-sizing:border-box;font-size:11px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 10px;margin:34px 0 12px}
+legend{float:left}legend+*{clear:both}
+p,.muted,small{color:var(--dim)}
+p{font-size:12px;line-height:1.6;max-width:860px;margin:8px 0}
+a{color:var(--yel);text-decoration:none;font:11px var(--mono);letter-spacing:1.5px;text-transform:uppercase}
+a:hover{text-decoration:underline}
+section,fieldset{border:0;background:none;border-radius:0;padding:0;margin:0 0 6px}
+label{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;margin:0;border-bottom:1px solid var(--line);font-size:14px}
+label:has(input[type=checkbox]){flex-direction:row-reverse}
+select,input[type=number],input[type=text],input[type=search],input:not([type]),textarea{background:#050505;color:var(--ink);border:1px solid var(--line);border-radius:0;font:13px "Segoe UI",Arial,sans-serif;padding:8px 10px;box-sizing:border-box;max-width:100%}
+input[type=number]{font-family:var(--mono);width:110px}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--yel)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:22px;margin:0;border:1px solid var(--line);background:#050505;position:relative;cursor:pointer;flex:none}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--dim);transition:left .15s}
+input[type=checkbox]:checked{border-color:var(--grn)}
+input[type=checkbox]:checked::after{left:25px;background:var(--grn)}
+input[type=range]{accent-color:var(--yel)}
+button,a.button{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 16px;margin:4px 6px 4px 0;background:#070908;border:1px solid #2a2e2c;border-radius:0;color:var(--ink);font:11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;box-sizing:border-box;text-decoration:none}
+button::before,a.button::before{content:"";position:absolute;left:-1px;top:-1px;width:5px;height:5px;border-left:1px solid currentColor;border-top:1px solid currentColor;opacity:.7}
+button:hover,a.button:hover{border-color:#fff;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+button.stop{border-color:#5a1a1a;color:var(--red);background:#070908}
+button.stop:hover{border-color:var(--red);background:rgba(200,50,60,.1)}
+button.dirty,#save.dirty{background:var(--yel)!important;border-color:var(--yel)!important;color:#000!important}
+button.dirty::before,#save.dirty::before{display:none}
+[role=status],#status,#message,#engine{color:var(--yel);font-size:12px}
+[role=alert],#errors,#warning{color:var(--yel);white-space:pre-wrap}
+details{border:1px solid #2a2e2c;background:linear-gradient(180deg,#0b0f0d,#060807);margin:10px 0;padding:12px 14px}
+summary{cursor:pointer;font:12px var(--mono);letter-spacing:.5px;color:var(--ink);overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 30px}
+.bar,.savebar{position:sticky;top:0;z-index:2;background:rgba(0,0,0,.94);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.badge{display:inline-block;border-radius:0;padding:3px 8px;font:10px var(--mono);letter-spacing:1.5px;font-weight:400;margin-right:8px}
+.session,.job{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+section.dirty{border-left:2px solid var(--yel);padding-left:14px}
+code{font:12px var(--mono);color:var(--ink)}
+input[type=file]{color:var(--dim);font:12px "Segoe UI",Arial,sans-serif}input[type=file]::file-selector-button{height:32px;padding:0 16px;margin-right:10px;background:#070908;border:1px solid var(--yel);border-radius:0;color:var(--yel);font:11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+
+</style>
+<a href="/speech">← Speech settings</a><h1>SITREP / EVENT SOUNDS</h1><p>Approval, questions and reply completion use these local files or built-in electronic chirps. These sounds do not use TTS.</p><p id="status" role="status">Connecting…</p>
+<form id="preferences" hidden><label><input type="checkbox" id="enabled"> Enable event sounds</label><label>Volume <input id="volume" type="number" min="0" max="1" step="0.05"></label><label><input type="checkbox" id="backgroundOnly"> Only while DSH is in the background</label><button>Save preferences</button></form>
+<div id="pools"></div><p>Choose up to 20 audio files, 5 MiB each. Playback chooses randomly without immediate repeats; an empty pool uses a chirp. Existing DSH browser files are copied automatically when its page reloads. Originals are retained.</p>
+<button id="reload" type="button">Reload library</button><script src="/sounds-browser.js"></script><script src="/sounds-page.js"></script></html>

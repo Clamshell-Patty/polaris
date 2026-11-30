@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PPIS Memory</title>
+<style>
+/* PPIS Inspector design. Same server API, keys and preview-then-approve rules. The server serves only this page, so mono text uses Consolas. No flashing. */
+:root{color-scheme:dark;--ink:#fff;--dim:#8b8f96;--line:#26282b;--yel:#FFD500;--grn:#3ddc84;--red:#c8323c;--mono:Consolas,"Lucida Console",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{background:#000;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;padding:26px 40px 90px}
+.p-idx{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.p-idx b{color:var(--ink);font-weight:400;margin-right:14px}
+h1{font-size:clamp(34px,3.6vw,56px);font-weight:700;letter-spacing:-1.5px;line-height:1.02;margin:10px 0 8px}
+.lede{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.lede b{color:var(--ink);font-weight:400}
+#status{font:11px var(--mono);color:var(--yel);letter-spacing:.5px;min-height:18px;margin-bottom:14px}
+.sta{--c:14px;position:relative;background:#2a2e2c;padding:1px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
+.sta>.in{background:linear-gradient(180deg,#0b0f0d,#060807);padding:13px 14px 14px;height:100%;clip-path:polygon(0 0,calc(100% - var(--c) + .5px) 0,100% calc(var(--c) - .5px),100% 100%,0 100%)}
+.sta .k{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:8.5px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.sta .k>span{display:flex;gap:7px;align-items:center;min-width:0}
+.sta .t{font-size:17px;letter-spacing:-.3px;margin:7px 0 8px;overflow-wrap:anywhere}
+.sta.sel{background:var(--yel)}
+.sta.dimmed>.in{background:linear-gradient(180deg,#080a09,#040504)}
+.sta.dimmed .t,.sta.dimmed .body{color:#9a9ea4}
+.chip{font:10px/1 var(--mono);letter-spacing:1px;padding:3px 5px 2px;border:1px solid currentColor;text-transform:uppercase;white-space:nowrap}
+.chip.mc{color:var(--red)}.chip.l1{color:var(--yel)}.chip.l2{color:#fff}.chip.l3,.chip.off{color:var(--dim)}.chip.rdy{color:var(--grn)}.chip.cau{color:var(--yel)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tag{font:10px/1 var(--mono);letter-spacing:.3px;color:var(--dim);border:1px solid #2a2e2c;padding:4px 6px 3px;overflow-wrap:anywhere}
+.tag b{color:var(--ink);font-weight:400}
+.body{font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.sid{font:10px var(--mono);color:#5f6369;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.in-f{background:#050505;color:var(--ink);border:1px solid var(--line);font:13px "Segoe UI",Arial,sans-serif;padding:8px 10px;width:100%}
+.in-f:focus{outline:none;border-color:var(--yel)}
+textarea.in-f{min-height:130px;resize:vertical;line-height:1.55}
+.btn{position:relative;height:30px;padding:0 14px;background:#070908;border:1px solid #2a2e2c;color:var(--ink);cursor:pointer;font:11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+.btn::before{content:"";position:absolute;left:-1px;top:-1px;width:5px;height:5px;border-left:1px solid currentColor;border-top:1px solid currentColor;opacity:.7}
+.btn:hover:not(:disabled){border-color:#fff}.btn:disabled{opacity:.4;cursor:default}
+.btn.y{border-color:var(--yel);color:var(--yel)}.btn.r{border-color:#5a1a1a;color:var(--red)}
+.btn.solid{background:var(--yel);border-color:var(--yel);color:#000}.btn.solid::before{display:none}
+.btn.w{width:100%}
+.seg{display:flex;border:1px solid #2a2e2c}
+.seg button{flex:1;height:30px;background:#050505;border:none;border-right:1px solid #2a2e2c;color:var(--dim);cursor:pointer;font:10px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:0 6px;white-space:nowrap}
+.seg button:last-child{border-right:none}.seg button:hover:not(:disabled){color:var(--ink)}
+.seg button.on{background:#fff;color:#000}.seg button:disabled{opacity:.35;cursor:default}
+.lab{font-size:8.5px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;margin:14px 0 6px;display:flex;justify-content:space-between;gap:8px}
+.note{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim);line-height:1.6;margin-top:8px}
+.ins{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media(max-width:1250px){.ins{grid-template-columns:230px minmax(0,1fr)}.ins .side{grid-column:1/-1;position:static}}
+@media(max-width:760px){.ins{grid-template-columns:1fr}body{padding:18px 18px 90px}}
+.col-h{font-size:8.5px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+.filters button{font:9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;background:#050505;color:var(--dim);border:1px solid #2a2e2c;padding:4px 6px 3px;cursor:pointer}
+.filters button.on{color:#000;background:#fff;border-color:#fff}
+.grp{font-size:8.5px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;margin:14px 0 4px}
+#docs{max-height:calc(100vh - 230px);overflow-y:auto}
+.doc{display:block;width:100%;text-align:left;background:none;border:none;border-left:2px solid transparent;color:var(--ink);cursor:pointer;padding:7px 10px;font:inherit}
+.doc:hover{background:#0c0e12}.doc.on{background:linear-gradient(90deg,rgba(255,255,255,.09),transparent);border-left-color:var(--yel)}
+.doc .n{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dochead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.dochead .nm{font-size:22px;letter-spacing:-.4px;overflow-wrap:anywhere}
+.dochead .meta{font:10px var(--mono);color:var(--dim);letter-spacing:.5px;margin-top:2px}
+.subtabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.subtabs button{background:none;border:none;border-bottom:2px solid transparent;color:var(--dim);cursor:pointer;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:6px 0}
+.subtabs button.on{color:var(--ink);border-bottom-color:#fff}
+.secs{display:flex;flex-direction:column;gap:10px}
+.secs .sta.pick{cursor:pointer}
+.rev{display:grid;grid-template-columns:170px 160px 1fr;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:var(--ink);text-align:left;font-family:inherit}
+.rev:hover{background:#0c0e12}.rev.on{background:linear-gradient(90deg,rgba(255,255,255,.08),transparent)}
+.rev .d{font:11px var(--mono);color:var(--dim)}.rev .a{font:10px var(--mono);letter-spacing:1px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.banner{border:1px solid #2a2e2c;padding:10px 14px;font-size:12px;color:var(--dim);margin:0 0 12px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.side{position:sticky;top:16px}
+.empty{color:var(--dim);font-size:12px;padding:16px 0;line-height:1.7}
+.dimrow{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin-bottom:5px}
+.dimrow .in-f{padding:5px 8px;font-size:12px}
+#review{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#020202;border-top:1px solid var(--yel);max-height:66vh;display:none;flex-direction:column}
+#review.open{display:flex}
+#review .rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 40px;border-bottom:1px solid var(--line)}
+#review .rh .tt{font-size:10px;letter-spacing:3px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#review .rh .tt b{color:var(--yel);font-weight:400;margin-right:12px}
+#review .rb{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:14px 40px;overflow:auto}
+#review .rf{display:flex;gap:10px;align-items:center;padding:12px 40px 16px;border-top:1px solid var(--line)}
+#review .rf .in-f{flex:1}
+.diff{font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:10px 12px;min-height:60px}
+.diff span{display:block}.diff .del{background:rgba(200,50,60,.18);color:#f1b7bb}.diff .add{background:rgba(61,220,132,.14);color:#b9f3d2}.diff .same{color:#9a9ea4}
+.pv-note{font:11px var(--mono);color:var(--yel);letter-spacing:.5px;white-space:nowrap}
+</style>
+<div class="p-idx"><b>05 / 09</b>PPIS — inspector</div>
+<h1>Memory.</h1>
+<div class="lede">Private local memory · <b>{{PPIS_VERSION}}</b> · every Inspector change is previewed exactly before it is saved · model memory writes stay automatic</div>
+<p id="status" role="status">Connecting…</p>
+<div class="ins">
+ <div>
+  <div class="col-h"><span>Documents</span><span id="listCount"></span></div>
+  <input class="in-f" id="q" placeholder="Search names and open sections" aria-label="Search">
+  <div class="filters" id="filters" aria-label="Section filters"></div>
+  <div id="docs"></div>
+ </div>
+ <div>
+  <div class="dochead"><div><div class="nm" id="docName">No document open</div><div class="meta" id="docMeta">Choose a document on the left.</div></div>
+   <button class="btn" id="addSec" disabled>+ Add section</button></div>
+  <div class="subtabs"><button class="on" data-s="cur">Current</button><button data-s="hist">History</button></div>
+  <div id="cur" class="secs"></div>
+  <div id="hist" hidden></div>
+ </div>
+ <div class="side" id="side"></div>
+</div>
+<div id="review" role="dialog" aria-label="Review exact change">
+ <div class="rh"><div class="tt"><b>Review exact change</b><span id="rvWhat"></span></div><span class="pv-note">Preview only · nothing saved</span></div>
+ <div class="rb"><div><div class="lab">Before</div><div class="diff" id="before"></div></div><div><div class="lab">After</div><div class="diff" id="after"></div></div></div>
+ <div class="rf"><span class="note" id="rvReason" style="flex:1;margin:0"></span><button class="btn" id="discard">Discard</button><button class="btn solid" id="approve">Approve this exact change</button></div>
+</div>
+<script>
+const el=id=>document.getElementById(id);
+const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+let pending=null,pendingKind='',loaded=null,docList=[],selSid=null,filter='all',viewRevision=null,historySlug=null,historyOffset=null,revisions=[];
+const desktopKey=location.hash.startsWith('#desktop=')?location.hash.slice(9):'';
+async function api(path,args={}){const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(desktopKey?{Authorization:'Bearer '+desktopKey}:{})},body:JSON.stringify(args)});const value=await response.json();if(!response.ok)throw Error(value.error);return value}
+async function run(action){try{await action()}catch(error){el('status').textContent=error.message}}
+
+/* ---------- section facts from tags ---------- */
+const TIERS=[['mission_critical','mc','Mission Critical','MC'],['first_line','l1','First line','First'],['second_line','l2','Second line','Second'],['third_line','l3','Third line','Third']];
+const tagsOf=s=>s.tags||[];
+const tagVals=(s,key)=>tagsOf(s).filter(t=>t.startsWith('ppis.'+key+':')).map(t=>t.slice(key.length+6));
+function tierOf(s){if(tagsOf(s).includes('ppis.critical'))return TIERS[0];return {always:TIERS[1],on_demand:TIERS[2],never:TIERS[3]}[s.inject]||null;}
+const archived=s=>tagsOf(s).includes('ppis.archived');
+const faded=s=>tagsOf(s).some(t=>t.startsWith('ppis.faded:'));
+const cloudOf=s=>{const v=tagVals(s,'cloud');return v.length===1&&v[0]==='eligible'?'eligible':'local_only'};
+const isJournal=()=>loaded?.content?.kind==='journal';
+const tierEditable=()=>loaded&&/^ppis-[0-9a-f-]{36}$/.test(loaded.slug)&&loaded.content?.kind==='working';
+const sections=()=>loaded?.content?.sections||[];
+const selected=()=>sections().find(s=>s.sid===selSid)||null;
+
+/* ---------- document list ---------- */
+const FILTERS=[['all','All'],['public','Public'],['mc','MC'],['l1','1st'],['l2','2nd'],['l3','3rd'],['faded','Faded'],['archived','Archived']];
+function query(){return el('q').value.trim().toLowerCase()}
+function sectionMatches(s){
+ const q=query();if(q&&!((s.heading||'')+' '+(s.body||'')).toLowerCase().includes(q))return false;
+ if(filter==='public')return tagVals(s,'scope').includes('public');if(filter==='all')return true;if(filter==='faded')return faded(s);if(filter==='archived')return archived(s);
+ return !archived(s)&&tierOf(s)?.[1]===filter;}
+function renderFilters(){el('filters').replaceChildren(...FILTERS.map(([k,l])=>{const b=h('button',k===filter?'on':'',l);b.type='button';b.onclick=()=>run(async()=>{
+ filter=k;selSid=null;renderAll();await refresh();
+ if(filter==='public'&&loaded&&!docList.includes(loaded.slug)){loaded=null;renderAll();}
+});return b;}));}
+function shortName(slug){return /^ppis-[0-9a-f-]{36}$/.test(slug)?'ppis-'+slug.slice(5,13)+'…':slug}
+function renderDocs(){
+ const box=el('docs'),q=query();box.replaceChildren();
+ const shown=docList.filter(n=>!q||n.toLowerCase().includes(q)||loaded?.slug===n);
+ const groups=[['PPIS memories',shown.filter(n=>n.startsWith('ppis-'))],['Other documents',shown.filter(n=>!n.startsWith('ppis-'))]];
+ for(const [name,list] of groups){if(!list.length)continue;box.append(h('div','grp',name+' · '+list.length));
+  for(const n of list){const b=h('button','doc'+(loaded?.slug===n?' on':''));b.type='button';b.title=n;b.append(h('span','n',shortName(n)));
+   b.onclick=()=>run(()=>openDoc(n));box.append(b);}}
+ el('listCount').textContent=shown.length+' of '+docList.length;}
+async function refresh(){const requested=filter;const result=await api('/documents',requested==='public'?{scope:'public'}:{});if(filter!==requested)return;docList=result.documents;renderDocs();el('status').textContent=docList.length+' documents available'}
+
+/* ---------- open document ---------- */
+async function openDoc(slug,keepSel=false){
+ const value=await api('/read',{slug});loaded={...value,slug};viewRevision=null;if(!keepSel)selSid=null;
+ if(!loaded.content){el('status').textContent='Document not found';}
+ showTab('cur');renderAll();}
+function chipRow(s){
+ const k=h('div','k'),left=h('span'),right=h('span');const t=tierOf(s);
+ left.append(t?h('span','chip '+t[1],t[2]):h('span','chip off','No tier'));const kind=tagVals(s,'kind')[0];if(kind)left.append(h('span','',kind.replace('_',' ')));
+ if(faded(s))right.append(h('span','chip cau','Faded'));if(archived(s))right.append(h('span','chip off','Archived'));
+ if(tagVals(s,'linked_qq').length)right.append(h('span','chip rdy','Linked'));if(tagVals(s,'state').length)right.append(h('span','chip cau','State'));
+ right.append(h('span','sid',s.sid));k.append(left,right);return k;}
+function tagRow(s){
+ const row=h('div','tags'),shown=new Set();
+ for(const key of ['role','persona','mission','tool','scope','source','linked_qq','confidence']){for(const v of tagVals(s,key)){const x=h('span','tag',key.replace('_',' ')+' ');x.append(h('b','',v));row.append(x);}}
+ const c=h('span','tag','cloud ');c.append(h('b','',cloudOf(s)==='eligible'?'eligible':'local only'));row.append(c);
+ const known=/^ppis\.(role|persona|mission|tool|scope|source|linked_qq|confidence|cloud|kind|faded|critical|archived|state):?/;
+ const other=tagsOf(s).filter(t=>!known.test(t));if(other.length){const x=h('span','tag','+'+other.length+' tags');x.title=other.join('\n');row.append(x);}
+ return row;}
+function card(s,pick){
+ const box=h('div','sta'+(pick?' pick':'')+(pick&&s.sid===selSid?' sel':'')+(archived(s)||faded(s)?' dimmed':'')),inn=h('div','in');box.append(inn);
+ inn.append(chipRow(s),h('div','t',s.heading||'(no heading)'),h('div','body',s.body??''),tagRow(s));
+ if(pick)box.onclick=()=>{selSid=s.sid;renderDoc();renderSide();};return box;}
+function renderDoc(){
+ const box=el('cur');box.replaceChildren();
+ if(!loaded?.content){el('docName').textContent=loaded?shortName(loaded.slug):'No document open';el('docMeta').textContent=loaded?'Not found':'Choose a document on the left.';el('addSec').disabled=true;return;}
+ const c=loaded.content;el('docName').textContent=c.title||shortName(loaded.slug);el('docName').title=loaded.slug;
+ el('docMeta').textContent=[(c.kind||'document').toUpperCase(),'revision '+String(loaded.revision).slice(-8),sections().length+(sections().length===1?' section':' sections'),isJournal()?'READ ONLY':''].filter(Boolean).join(' · ');
+ el('addSec').disabled=isJournal();
+ const list=sections().filter(sectionMatches);
+ if(!list.length)box.append(h('div','empty',sections().length?'No section matches this search or filter.':'This document has no sections.'));
+ for(const s of list)box.append(card(s,!isJournal()));}
+
+/* ---------- history ---------- */
+function showTab(name){document.querySelectorAll('.subtabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===name));el('cur').hidden=name!=='cur';el('hist').hidden=name!=='hist';}
+document.querySelectorAll('.subtabs button').forEach(b=>b.onclick=()=>run(async()=>{showTab(b.dataset.s);if(b.dataset.s==='hist'&&loaded&&historySlug!==loaded.slug)await loadHistory();}));
+async function loadHistory(older=false){
+ const slug=older?historySlug:loaded.slug;const result=await api('/history',{slug,offset:older?historyOffset:0});
+ if(!older){revisions=[];viewRevision=null;}historySlug=slug;historyOffset=result.next_offset;revisions.push(...result.revisions);
+ renderHistory(result.note);}
+function renderHistory(note){
+ const box=el('hist');box.replaceChildren();
+ if(viewRevision){const b=h('div','banner');b.append(h('span','','Revision '+String(viewRevision._id).slice(-8)+' · '+(viewRevision.created_at||'')+' · read only, current memory is unchanged'));
+  const back=h('button','btn','Back to list');back.onclick=()=>{viewRevision=null;renderHistory();};b.append(back);box.append(b);
+  const list=h('div','secs');for(const s of viewRevision.content?.sections||[])list.append(card(s,false));box.append(list);return;}
+ if(!revisions.length){box.append(h('div','empty',note||'No saved revisions for this document.'));return;}
+ for(const r of revisions){const row=h('button','rev');row.type='button';row.append(h('span','d',String(r.created_at||'')),h('span','a',r.author||'—'),h('span','',r.reason||''));
+  row.onclick=()=>run(async()=>{viewRevision=await api('/revision',{slug:historySlug,revision:r._id});renderHistory();});box.append(row);}
+ if(historyOffset!==null){const more=h('button','btn','Older revisions');more.style.marginTop='10px';more.onclick=()=>run(()=>loadHistory(true));box.append(more);}
+ box.append(h('div','note','Viewing an old revision never changes current memory or the edit target.'));}
+
+/* ---------- side panel ---------- */
+function field(label,node,extra){const w=h('div'),l=h('div','lab');l.append(h('span','',label));if(extra)l.append(h('span','',extra));w.append(l,node);return w;}
+const reasonBox=h('input','in-f');reasonBox.placeholder='Optional; saved with the revision';reasonBox.setAttribute('aria-label','Reason');
+const reasonText=what=>reasonBox.value.trim()||'Owner Inspector '+what.toLowerCase();
+function sideCard(kind,title){const box=el('side');box.replaceChildren();const c=h('div','sta'),inn=h('div','in');c.append(inn);box.append(c);const k=h('div','k');k.append(h('span','',kind));inn.append(k,h('div','t',title));return inn;}
+function renderSide(){
+ if(!loaded?.content){const inn=sideCard('Inspector','Nothing open');inn.append(h('div','empty','Open a document to read its sections.'));return;}
+ if(isJournal()){const inn=sideCard('Read only','Journal');inn.append(h('div','empty','Journals can be read here. Editing journals is not supported yet.'));return;}
+ const s=selected();
+ if(!s){const inn=sideCard('Select','No section selected');inn.append(h('div','empty','Click a section to change its text, tier, applicability, cloud eligibility or archive state, or use + Add section.'));return;}
+ const inn=sideCard('Selected section',s.heading||'(no heading)');inn.firstChild.append(h('span','sid',s.sid));
+ inn.append(field('Reason for the next change',reasonBox));
+ const txt=h('textarea','in-f');txt.value=s.body??'';inn.append(field('Text',txt));
+ const tb=h('button','btn w','Review text change');tb.style.marginTop='6px';
+ tb.onclick=()=>run(async()=>{if(txt.value===(s.body??''))throw Error('The text is unchanged');
+  await preview('Revise text',{slug:loaded.slug,intent:{op:'replace_section',sid:s.sid},body:txt.value});});inn.append(tb);
+ const isPublic=tagVals(s,'scope').includes('public');
+ const scopeButton=h('button','btn w',isPublic?'Move to owner memory':'Make public');
+ scopeButton.disabled=archived(s);
+ scopeButton.onclick=()=>run(async()=>{await discardPending();const result=await api('/scope-preview',{slug:loaded.slug,sid:s.sid,revision:loaded.revision,scope:isPublic?'owner':'public'});show('Change visibility',result,'Public entries are readable in every outside chat app.');});
+ inn.append(scopeButton);
+ const seg=h('div','seg'),cur=tierOf(s),ok=!isPublic&&tierEditable()&&!tagVals(s,'state').length;
+ for(const t of TIERS){const b=h('button',cur?.[0]===t[0]?'on':'',t[3]);b.type='button';b.disabled=!ok||cur?.[0]===t[0];b.onclick=()=>run(()=>metadataPreview('tier',{tier:t[0]}));seg.append(b);}
+ inn.append(field('Tier',seg,ok?'':(tagVals(s,'state').length?'states expire instead':'PPIS working memory only')));
+ const ap=h('div');
+ for(const dim of ['role','persona','mission','tool']){const r=h('div','dimrow'),i=h('input','in-f');i.value=tagVals(s,dim).join(', ');i.placeholder='any';i.setAttribute('aria-label',dim);
+  i.onchange=()=>run(()=>metadataPreview('applicability',{dimension:dim,raw:i.value}));r.append(h('span','tag',dim),i);ap.append(r);}
+ inn.append(field('Applies to',ap,'comma separated · empty = any'));
+ const cl=h('div','seg');for(const [v,l] of [['local_only','Local only'],['eligible','Eligible for reviewed cloud use']]){const b=h('button',cloudOf(s)===v?'on':'',l);b.type='button';b.disabled=cloudOf(s)===v;
+  b.onclick=()=>run(async()=>{await discardPending();const result=await api('/privacy-preview',{slug:loaded.slug,revision:loaded.revision,sid:s.sid,policy:v});show('Cloud eligibility',result,'Owner changed cloud eligibility metadata; no transmission authorized');});cl.append(b);}
+ inn.append(field('Cloud',cl,'export is off'));
+ const ar=h('button','btn w '+(archived(s)?'':'r'),archived(s)?'Restore':'Archive');ar.style.marginTop='16px';
+ ar.onclick=()=>run(()=>metadataPreview(archived(s)?'restore':'archive'));inn.append(ar);
+ inn.append(h('div','note','Archive hides a section from recall and keeps its text and revisions. Restore makes it available again under its existing scope and tier. Nothing is deleted here.'));}
+
+el('addSec').onclick=()=>{selSid=null;renderDoc();const inn=sideCard('New section','Add to '+(loaded.content?.title||shortName(loaded.slug)));
+ const hd=h('input','in-f');hd.placeholder='Heading';const bd=h('textarea','in-f');bd.placeholder='Memory text';const rl=h('input','in-f');rl.placeholder='any';
+ inn.append(field('Heading',hd),field('Text',bd),field('Limit to role',rl,'optional'),field('Reason',reasonBox,'optional'));
+ const b=h('button','btn y w','Review new section');b.style.marginTop='12px';
+ b.onclick=()=>run(async()=>{if(!hd.value.trim()||!bd.value.trim())throw Error('Heading and text are required');
+  const intent={op:'append_section',heading:hd.value.trim(),visibility:'owner_private',tags:['ppis.scope:owner']};if(rl.value.trim())intent.tags.push('ppis.role:'+rl.value.trim());
+  await preview('Add section',{slug:loaded.slug,intent,body:bd.value});});
+ inn.append(b,h('div','note','New sections are owner-wide by default. An optional role limits when they are recalled.'));};
+
+/* ---------- previews (same rules as before) ---------- */
+async function discardPending(){if(pending)await api('/discard',{token:pending});pending=null;el('review').classList.remove('open');}
+async function preview(what,args){await discardPending();args.intent.reason=reasonText(what);const result=await api('/preview',args);show(what,result,args.intent.reason);}
+async function metadataPreview(action,opt={}){
+ if(!loaded?.content)throw Error('Read the document first');
+ const section=selected();if(!section)throw Error('Choose a section first');
+ let tags=[...(section.tags||[])];const intent={op:'set_tags',sid:section.sid,reason:reasonText(action)};
+ if(action==='tier'){
+  if(!tierEditable())throw Error('Tier control currently supports PPIS-created working memories');
+  if(tags.some(t=>t.startsWith('ppis.state:')))throw Error('Interaction states use expiry, not memory tiers');
+  tags=tags.filter(t=>t!=='ppis.critical');if(opt.tier==='mission_critical')tags.push('ppis.critical');
+  intent.inject={mission_critical:'always',first_line:'always',second_line:'on_demand',third_line:'never'}[opt.tier];
+ }else if(action==='applicability'){
+  const key=opt.dimension;if(!['role','persona','mission','tool'].includes(key))throw Error('Choose an applicability dimension');
+  const raw=opt.raw.trim(),values=raw?raw.split(',').map(v=>v.trim()):[];
+  if(values.some(v=>!(/^[a-z0-9][a-z0-9._-]{0,95}$/).test(v)))throw Error('Use lowercase identifiers, 1–96 letters/digits/dots/underscores/dashes, separated by commas');
+  tags=tags.filter(t=>!t.startsWith('ppis.'+key+':'));tags.push(...[...new Set(values)].map(v=>'ppis.'+key+':'+v));
+ }else{tags=tags.filter(t=>t!=='ppis.archived');if(action==='archive')tags.push('ppis.archived');}
+ intent.tags=tags;await discardPending();
+ const result=await api('/preview',{slug:loaded.slug,expected_revision:loaded.revision,intent});
+ show({tier:'Change tier',applicability:'Applicability',archive:'Archive',restore:'Restore'}[action],result,intent.reason);}
+
+/* ---------- review sheet ---------- */
+function textOf(s){if(!s)return [];const t=tierOf(s);return ['## '+(s.heading||'(no heading)'),...String(s.body??'').split('\n'),'tier: '+(t?t[2]:'none'),'tags: '+(tagsOf(s).join(', ')||'none')];}
+function changed(before,after){
+ const b=new Map((before?.sections||[]).map(s=>[s.sid,s])),a=new Map((after?.sections||[]).map(s=>[s.sid,s]));
+ const out=[];for(const sid of new Set([...b.keys(),...a.keys()]))if(JSON.stringify(b.get(sid))!==JSON.stringify(a.get(sid)))out.push([b.get(sid),a.get(sid)]);
+ if(!out.length&&JSON.stringify(before)!==JSON.stringify(after))out.push([null,null]);return out;}
+function show(what,result,reason){
+ el('rvReason').textContent=reason?'Reason: '+reason:'Reason fixed by the server for this change';
+ pending=result.token;pendingKind=what;const B=el('before'),A=el('after');B.replaceChildren();A.replaceChildren();
+ for(const [x,y] of changed(result.before,result.after)){
+  let bl=textOf(x),al=textOf(y);if(!x&&!y){bl=JSON.stringify(result.before,null,2).split('\n');al=JSON.stringify(result.after,null,2).split('\n');}
+  for(const l of (bl.length?bl:['(none)']))B.append(h('span',al.includes(l)?'same':'del',l||' '));
+  for(const l of (al.length?al:['(none)']))A.append(h('span',bl.includes(l)?'same':'add',l||' '));}
+ el('rvWhat').textContent=what+' · '+(loaded.content?.title||shortName(loaded.slug));el('review').classList.add('open');
+ el('status').textContent='Preview only. Nothing saved.';}
+el('approve').onclick=()=>run(async()=>{if(!pending)return;el('approve').disabled=true;
+ try{const result=await api('/approve',{token:pending});pending=null;el('review').classList.remove('open');reasonBox.value='';
+  await refresh();await openDoc(loaded.slug,true);historySlug=null;el('status').textContent='Saved revision '+result.revision}
+ catch(error){pending=null;el('review').classList.remove('open');throw error}finally{el('approve').disabled=false}});
+el('discard').onclick=()=>run(async()=>{await discardPending();renderSide();el('status').textContent='Discarded. Nothing saved.'});
+
+el('q').oninput=()=>{renderDocs();renderDoc();};
+function renderAll(){renderFilters();renderDocs();renderDoc();renderSide();}
+renderAll();
+run(async()=>{const key=location.hash.slice(1);history.replaceState(null,'','/');if(key&&!desktopKey)await api('/login',{key});await refresh()});
+</script>
+</html>

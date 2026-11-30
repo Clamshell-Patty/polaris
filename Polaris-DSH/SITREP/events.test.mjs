@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {installToolEvents,toolEventType} from './events.mjs';
+for(const [name,type]of Object.entries({pwsh:'pwsh',apply_patch:'edit',read_file:'read',view_image:'read_image',tts_generate_file:'other'}))assert.equal(toolEventType(name),type);
+let handler,events=[],enabled=[];
+installToolEvents({on:(_n,fn)=>handler=fn},{get:()=>enabled},e=>events.push(e));
+const exec={name:'pwsh',callId:'call',agent:{session:{id:'session'}},arguments:{secret:'MUST NOT ESCAPE'}};
+const output={isError:false,private:'MUST NOT ESCAPE'};
+assert.equal(await handler(exec,async()=>output),output);assert.equal(events.length,0);
+enabled=['start','done','error'].map(phase=>({id:phase,enabled:true,type:'pwsh',phase,play:{kind:'folder',source:'owner-selected-folder'}}));
+assert.equal(await handler(exec,async()=>output),output);assert.deepEqual(events.map(e=>e.phase),['start','done']);
+assert(!JSON.stringify(events).includes('MUST NOT ESCAPE'));
+events=[];await handler(exec,async()=>({isError:true}));assert.deepEqual(events.map(e=>e.phase),['start','error']);
+events=[];const failure=Error('tool error');await assert.rejects(handler(exec,async()=>{throw failure;}),e=>e===failure);assert.deepEqual(events.map(e=>e.phase),['start','error']);
+events=[];await handler({...exec,parent:{}},async()=>output);assert.deepEqual(events.map(e=>e.phase),['start','done']);
+enabled[0].enabled=false;events=[];await handler(exec,async()=>output);assert.deepEqual(events.map(e=>e.phase),['done']);
+installToolEvents({on:(_n,fn)=>handler=fn},{get:()=>enabled},()=>{throw Error('audio failed');});assert.equal(await handler(exec,async()=>output),output);
+console.log('PASS disabled fast path, tool classification, per-event toggles, lifecycle, content exclusion, nested calls and playback failure isolation.');
