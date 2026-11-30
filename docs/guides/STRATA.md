@@ -63,7 +63,15 @@ This profile is tuned for a card with 32 GB of VRAM and 64 GB of RAM or more: a 
 
 ## Measured speed
 
-Measured in November 2026 on a GeForce RTX 5090 (32 GB), the card this profile is tuned for, with Strata v0.2.15-nvfp4.7 (engine 0.1.61) and a 262,144-token context. "Agent session" means the same two-turn DSH task (build a small website and a Snake game) from a fresh process each time. These are small samples on one machine; treat them as a guide, not a benchmark.
+Measured in November 2026 with Strata v0.2.15-nvfp4.7 (engine 0.1.61) and a 262,144-token context on this system:
+
+| Part | Spec |
+|---|---|
+| GPU | GeForce RTX 5090, 32 GB (the card this profile is tuned for) |
+| CPU | AMD Ryzen 9 9900X |
+| RAM | 96 GB DDR5-5600 |
+
+Strata streams model experts between system memory and the GPU, so CPU, RAM size and RAM speed change these numbers noticeably, especially in Full RAM mode. "Agent session" means the same two-turn DSH task (build a small website and a Snake game) from a fresh process each time. These are small samples on one machine; treat them as a guide, not a benchmark.
 
 **Draft method: MTP vs DFlash2.** Strata can draft tokens with its MTP head (`--mtp`) or with DFlash2. MTP is what this profile uses.
 
