@@ -46,7 +46,7 @@ Some roles and the QQ connector mention optional DSH skills that are not include
 - Windows 10 or 11 (x64), PowerShell, Node.js, Python 3, the .NET Framework 4 compiler that ships with Windows, and the WebView2 Runtime.
 - A DSH installation.
 - Docker Desktop for MongoDB with search (`platform/mongo/compose.yaml`).
-- An OpenAI-compatible local model server and a local embedding server.
+- An OpenAI-compatible local model server (Polaris is set up for [Strata](docs/guides/STRATA.md)) and a local embedding server.
 - Optional: LM Studio, Tailscale for private phone access, a QQ transport (SnowLuma with OneBot).
 
 ## Getting started
@@ -77,6 +77,7 @@ Some roles and the QQ connector mention optional DSH skills that are not include
 - [Desktop app](desktop/README.md), [Control guide](docs/guides/CONTROL.md), [Phone access](docs/guides/PHONE_ACCESS.md)
 - [Polaris-DSH](Polaris-DSH/README.md), [PPIS](ppis/README.md), [SITREP](Polaris-DSH/SITREP/EVENTS.md), [QQ connector](connectors/qq/README.md)
 - [Service registry and settings](docs/architecture/services.md), [Role maintenance](docs/guides/MAINTENANCE.md)
+- [Strata model server setup](docs/guides/STRATA.md): the launch profile Polaris runs with, and measured speeds
 
 ## Licence
 
