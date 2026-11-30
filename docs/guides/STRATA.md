@@ -105,7 +105,7 @@ Add these values to `.private/config/local.json` (see [the service registry](../
 | Setting | Value |
 |---|---|
 | `launchStrataCwd` | `<strata-folder>` |
-| `launchStrataEntry` | `<strata-folder>\start-server.cmd` |
+| `launchStrataEntry` | `start-server.cmd` (relative to `launchStrataCwd`; Polaris refuses a full path here) |
 | `launchStrataModel` | `qwen3.8-flash-next-uncensored-nvfp4` (the profile's `model_name`) |
 | `launchStrataRequired0` | `<strata-folder>\.venv-serve\Scripts\python.exe` |
 | `launchStrataRequired1` | `<strata-folder>\engine\strata.exe` |

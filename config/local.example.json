@@ -1,13 +1,13 @@
 {
   "values": {
     "launchDshCwd": "<dsh-folder>",
-    "launchDshEntry": "<dsh-folder>\\<dsh-start-script>",
+    "launchDshEntry": "<dsh-start-script.ps1, relative to launchDshCwd>",
     "launchDshRequired0": "<dsh-folder>\\package.json",
     "controllerStateDir": "<dsh-folder>\\.dsh-local\\launchpad",
     "controllerRecoveryModule": "<dsh-folder>\\extensions\\<recovery-extension>\\recover-user-state.mjs",
 
     "launchStrataCwd": "<model-server-folder>",
-    "launchStrataEntry": "<model-server-folder>\\<start-script>",
+    "launchStrataEntry": "<start-script.cmd, relative to launchStrataCwd>",
     "launchStrataModel": "<model-file-or-name>",
     "launchStrataRequired0": "<model-server-folder>\\<required-file-1>",
     "launchStrataRequired1": "<model-server-folder>\\<required-file-2>",
@@ -32,14 +32,14 @@
     "qqGateUrl": "<optional: http://127.0.0.1:gate-port>",
     "qqRouterLauncher": "<optional: router launcher script>",
     "launchTulpaCwd": "<optional: QQ data and runtime folder>",
-    "launchTulpaEntry": "<optional: transport start script>",
+    "launchTulpaEntry": "<optional: transport start script .ps1, relative to launchTulpaCwd>",
     "launchTulpaRequired0": "<optional: transport required file>",
     "launchTulpaRequired1": "<optional: transport required file>",
     "launchTulpaRequired2": "<optional: transport required file>",
     "launchTulpaRequired3": "<optional: transport required file>",
     "launchChatRouterCwd": "<optional: polaris-folder>\\connectors\\qq",
-    "launchChatRouterEntry": "<optional: router start script>",
-    "launchChatRouterStopEntry": "<optional: router stop script>",
+    "launchChatRouterEntry": "<optional: router start script .ps1, relative to launchChatRouterCwd>",
+    "launchChatRouterStopEntry": "<optional: router stop script .ps1, relative to launchChatRouterCwd>",
     "launchChatRouterRequired0": "<optional: router required file>",
     "launchChatRouterRequired1": "<optional: router python.exe>",
 
